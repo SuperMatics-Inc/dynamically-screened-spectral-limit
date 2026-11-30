@@ -1,0 +1,7 @@
+# Preserve the reviewed release bytes on every platform.
+.gitattributes -text
+README.md -text
+CITATION.cff -text
+LICENSE -text
+paper/** -text
+replay/** -text

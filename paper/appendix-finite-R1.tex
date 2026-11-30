@@ -1,0 +1,689 @@
+\section{An explicit finite-\texorpdfstring{$D$}{D} onset bound}\label{sec:finite-d}
+
+Use the exact model of Section~\ref{sec:model}, with $D\ge1$, fixed
+$\epsilon_b>0$, and $0<P(D)\le\overline P<\infty$. The density of states
+in the angular kernels is $N(0)=k_F/(2\pi^2)$ in this normalization. Write
+\begin{align*}
+ g&=\frac{4\pi^2}{1+4\pi^2},& T_0&=\max\{1,\overline P,2/\pi\},\\
+ A_0&=\frac{13}{12},& B_0&=\frac{\zeta(3/2)}{2\pi^2},\\
+ k_0&=\frac{3\sqrt\pi}{\pi}(A_0+\sqrt2 B_0),& c_{\rm ph}&=\frac{4A_0}{\pi}+k_0,\\
+ C_c&=\frac{16\,8^{1/4}A_0}{3\pi^2\epsilon_b\sqrt\pi},&
+ c_n&=4(1+c_{\rm ph}+C_c)^2,\\
+ q_0&=c_{\rm ph}\sqrt{c_n}+C_cc_n^{1/4},& b_0&=\frac{2\pi^2g^2}{9},\\
+ P_0&=\frac{3[2+3\sqrt3\zeta(3/2)]}{8\pi^2g},& C_{\rm b}&=\frac{16\sqrt2}{\epsilon_b},\\
+ v_{\rm b}&=C_{\rm b}\left(\frac{2}{b_0^{3/2}}+
+       \frac{3}{\sqrt\pi b_0}+\frac{3}{\pi\sqrt{b_0}}\right),\\
+ C_{\rm up}&=\max\left\{T_0,16C_c^4c_n,\frac1{4k_0^4},
+                              8q_0P_0,64q_0^2v_{\rm b}^2\right\}.
+\end{align*}
+Here and below $c_n$ is a single box constant, not an indexed sequence.
+The normal upper constants can be taken as $K_0=q_0$ and
+$K_1=C_c c_n^{1/4}$. Define
+\begin{align*}
+ D_0&=\max\left\{1,\left(2K_1\sqrt{2/\pi}/g\right)^2\right\},&
+ c&=\frac{\pi^2g^2}{8},& C_{\rm rad}&=\frac{8\sqrt2}{\epsilon_b},\\
+ l&=\frac{g}{2\sqrt2},& R&=\sqrt{2/\pi}(1+\sqrt{K_0}),&
+ C_0&=16\pi^2 C_{\rm rad}c^{-3/2},\\
+ a&=\frac1{4\pi^2},& e&=\frac2\pi,& h_0&=\frac{8K_1}{\pi g^2},\\
+ v_1&=\frac{16}{\pi^2g^2},& z&=4h_0+v_1,\\
+ H&=2\sum_{j\ge1}\frac{\sqrt{1+2j}}{j^2},&
+ H_4&=1+4\sum_{j\ge1}\frac{\sqrt{1+2j}}{j^4}.
+\end{align*}
+The symbol $H$ in the last line denotes the indicated sum, not the
+model's energy conversion factor. Define the endpoint constants
+\begin{align*}
+ U&=\frac{3e/a+6zR^2/a+R\sqrt3(1+H)}{l},\\
+ V&=\frac{e/a+2zR^2/a+R(1+H)}{l},\\
+ J&=(1+3a)\left[
+ \frac{3e/a+6zR^2/a+100(1+R)+3U+150V+RH_4\sqrt3}{l}
+       +\frac{U^2}{l}+\frac{z}{la}\right]+8,\\
+ N&=\left\lceil\max\{2,45J/16\}\right\rceil,\qquad
+ q=N^{-2},\qquad s_0=q^4=N^{-8},\\
+ D_2&=\max\left\{4,D_0,\sqrt{T_0/s_0},q^{-1},(a q^{-10})^{1/4},\right.\\
+ &\hspace{3em}\left.(2h_0 q^{-5})^{1/4},(2z q^{-8})^{1/4},(45C_0/16)^{1/3}\right\}.
+\end{align*}
+
+\begin{theorem}[Finite-$D$ bound on the N1 branch]\label{thm:finite-d}
+For the free-initialized normal branch of Section~\ref{sec:model}, with
+onset defined on bounded gaps as in that section, suppose the branch is
+as specified there. Under the preceding bounded-plasma hypotheses, for
+every real $D\ge D_2$,
+\[
+ s_0D^2\le t_{\rm lin}(D)\le C_{\rm up}D^2.
+\]
+The constants are common to the entire class with fixed $\epsilon_b$
+and $\overline P$. In particular $s_0\le\liminf t_{\rm lin}/D^2\le
+\limsup t_{\rm lin}/D^2\le C_{\rm up}$. This bound by itself implies
+neither convergence nor uniqueness of a crossing in temperature.
+\end{theorem}
+
+\subsection{Radial and normal-width estimates}\label{sec:finite-width}
+Put $a_{\rm r}=1/4$ and $t_* =\max\{1,P,2/(\pi D^2)\}$ for a fixed
+$D,P$. For $t\ge t_*$ and $w\ge\pi t$, writing $y=(p^2-k_F^2)/2$ gives
+\[
+ \frac1{w^2+y^2}\le\frac8{w^2+a_{\rm r}^2p^4}.
+\]
+Indeed $|y|\ge a_{\rm r}p^2$ if $p\ge2k_F$, and
+$a_{\rm r}p^2\le\pi t\le w$ otherwise. Against the bare kernel $A$, the
+integral of a radial nonincreasing majorant in momentum is maximized at
+outgoing momentum zero. This follows by writing the convolution of the
+majorant and $|\cdot|^{-2}$ as a layer-cake integral of ball overlaps.
+At zero outgoing momentum $\rho_D(y)A(0,p)\dd y=2\dd p/(\pi\epsilon_b)$,
+since $\rho_D(y)=p/k_F$ and $\dd y=p\dd p$. Consequently, whenever a
+true width has floor $w\ge\pi t$,
+\begin{equation}\label{eq:finite-radial-gap}
+ \int_{-E}^\infty \frac{\rho_D(y)A(k,p(y))}{w^2+y^2}\dd y
+ \le \frac{16}{\pi\epsilon_b}\int_0^\infty
+      \frac{\dd p}{w^2+a_{\rm r}^2p^4}=C_{\rm rad}w^{-3/2}.
+\end{equation}
+The same bound holds with the true width in the denominator and with
+$S_j$ in place of $A$, since $0\le S_j\le A$. The last integral equals
+$\pi/(2\sqrt{2a_{\rm r}}w^{3/2})$.
+
+For normal widths, let $1\le Z(y)\le\mathcal B$ and
+$G_w(Z;y)=wZ(y)/[(wZ(y))^2+y^2]$. It is at most
+$\min\{1/w,1/(2|y|),\mathcal B w/y^2\}$. Using
+$\rho_D(y)\le D(\sqrt E+\sqrt{y_+})$ and splitting at $|y|=w,\mathcal B w$
+gives
+\begin{equation}\label{eq:finite-normal-rows}
+ \int\rho_D G_w(Z;y)\dd y\le D\sqrt{\mathcal B}(4\sqrt E+3\sqrt w),
+ \qquad
+ \int\rho_D A G_w(Z;y)\dd y
+ \le\frac{8\,8^{1/4}}{3\pi\epsilon_b\sqrt{a_{\rm r}}}
+       \frac{\mathcal B^{1/4}}{\sqrt w}.
+\end{equation}
+For the first bound the constant-density integral is at most
+$4+\log\mathcal B\le4\sqrt{\mathcal B}$, and the $\sqrt{y_+}$ integral
+is at most $(2/3+\sqrt{\mathcal B}-1+2\sqrt{\mathcal B})\sqrt w$.
+For the second bound, compare with the nonincreasing radial majorant
+$\min\{1/w,8\mathcal B w/(w^2+a_{\rm r}^2p^4)\}$, and split its
+radial integral at $p_0=(8\mathcal B)^{1/4}\sqrt{w/a_{\rm r}}$. The two
+integrals are bounded by $p_0/w$ and $p_0/(3w)$, before multiplication
+by $2/(\pi\epsilon_b)$.
+
+Write $w_{nm}=f_{|n-m|}-f_{n+m+1}$ and
+$Z_n(x)=B_n+C_n(x)$, where, with $G_m=\int\rho_D G_{\omega_m}(Z_m;y)\dd y$,
+\[
+ B_n=1+\frac{1}{\pi x_n}\sum_m w_{nm}G_m.
+\]
+Here $C_n$ is exactly the retarded Coulomb odd fold in the normal
+equation. It is nonnegative by transfer monotonicity. Set
+$A_t=1+2\sum_{j\ge1}f_j$,
+$B_t=2\sum_{j\ge1}\sqrt j f_j$, and $C_t=1+P^2/(12t^2)$.
+The row multipliers of $R_{|n-m|}$ relative to $A$ are bounded by
+$1$ at zero transfer and $P^2/(4\pi^2t^2 j^2)$ for $j\ge1$, so their
+row sum is at most $C_t$. For $t\ge t_*$,
+$A_t,C_t\le A_0$ and $B_t\le B_0$. Applying
+\eqref{eq:finite-normal-rows} and $\sqrt{x_m}\le\sqrt{x_n}+\sqrt{2|m-n|}$
+to the normal map on $[1,\mathcal B]$ gives
+\begin{align*}
+ 1\le (\mathcal T Z)_n(x)&\le 1+U_t\sqrt{\mathcal B}/\sqrt{x_n}
+                               +V_t\mathcal B^{1/4}/x_n,\\
+ U_t&=\frac D\pi[4\sqrt E A_t+3\sqrt{\pi t}(A_t+\sqrt2 B_t)],\\
+ V_t&=\frac{8\,8^{1/4}}{3\pi\epsilon_b\sqrt{a_{\rm r}}}
+                              \frac{C_t}{\pi\sqrt{\pi t}}.
+\end{align*}
+The last term in the map bound also bounds its entire Coulomb part.
+The box with $\mathcal B=4(1+U_t+V_t)^2$ is invariant, by substituting
+this value in the bound. This applies to the free iterates and their
+limit. Define the $D$-dependent quantities
+\begin{align*}
+ C_{{\rm ph},D}&=4A_0/\pi+k_0D,& C_{N,D}&=4(1+C_{{\rm ph},D}+C_c)^2,\\
+ Q_D&=C_{{\rm ph},D}\sqrt{C_{N,D}}+C_cC_{N,D}^{1/4},&
+ T_{\delta,D}&=16C_c^4 C_{N,D}.
+\end{align*}
+Then $U_t\le C_{{\rm ph},D}\sqrt t$, $V_t\le C_c/\sqrt t$ and
+$\mathcal B\le C_{N,D}t$; here $D\sqrt E=1$, not zero. In particular
+\begin{equation}\label{eq:finite-normal-upper}
+ 1\le Z_n(x)\le 1+Q_Dt/\sqrt{x_n},\qquad
+ 0\le C_n(x)\le C_cC_{N,D}^{1/4}t^{-1/4}/x_n.
+\end{equation}
+Since $C_{{\rm ph},D}\le c_{\rm ph}D$, $C_{N,D}\le c_nD^2$ and
+$Q_D\le q_0D^2$, these give the promised $K_0,K_1$. They also give
+$Q_D\ge 2 C_{{\rm ph},D}^2\ge2k_0^2D^2$.
+
+The reference scalar integral at width $b>0$ is
+\begin{equation}\label{eq:finite-scalar}
+ J_D(b)=\int_{-E}^\infty\frac{\rho_D(y)b}{b^2+y^2}\dd y
+       =\pi D\sqrt{(\sqrt{E^2+b^2}+E)/2}.
+\end{equation}
+For the evaluation, put $u=y+E$, $\xi=-E-ib$ and take the imaginary
+part of the integral of $D\sqrt u[(u+\xi)^{-1}-(u+1)^{-1}]$.
+The integral is $\pi D(1-\sqrt\xi)$ by the identity
+$\int_0^\infty \dd u/[\sqrt u(u+\xi)]=\pi/\sqrt\xi$ with the principal
+square root (first for real $\xi>0$ by substitution, then by analytic
+continuation on the cut plane). Thus $J_D(b)/[\pi D\sqrt{b/2}]$ belongs
+to $[1,1+E/b]$: for $u=E/b\ge0$ the ratio is
+$\sqrt{\sqrt{1+u^2}+u}\le\sqrt{1+2u}\le1+u$.
+
+For $t\ge T_0$, $w_{nn}=1-f_{x_n}\ge g$. For $B\le Z\le B+C$,
+$G_w(Z;y)\ge [B/(B+C)]G_w(B;y)$. Retaining the $n=n$ normal term
+and using \eqref{eq:finite-scalar} yields
+\[
+ B_n+C\ge A_n(t)D\sqrt{B_n},\qquad A_n(t)=w_{nn}\sqrt{\pi t/(2x_n)},
+ \qquad C=K_1\sqrt D\,t^{-1/4}/x_n.
+\]
+For $D\ge D_0$, $C/(A_n(t)D)\le
+K_1\sqrt{2/\pi}D^{-1/2}t^{-3/4}/(g\sqrt{x_n})\le1/2$.
+Since $B_n\ge1$, division by $\sqrt{B_n}$ gives
+$\sqrt{B_n}\ge A_n(t)D/2$. In particular the actual width is at least
+$c D^2 t^2$, uniformly in $n$ and energy.
+
+\subsection{Strict exclusion at high temperature}\label{sec:finite-schur}
+For $t\ge\max\{t_*,T_{\delta,D}\}$ the width spread is at most $1/2$
+by \eqref{eq:finite-normal-upper}. Write $s_n=\operatorname{ess\,inf}_x Z_n(x)$,
+$I_n=\int\rho_D(y)/[(\omega_n Z_n(y))^2+y^2]\dd y$ and $p_n=tI_n$.
+The normal diagonal gives
+\begin{equation}\label{eq:finite-Schur-diag}
+ (1-f_{x_n})p_n\le (Z_n(x)-1)/s_n,
+ \qquad p_n\le 3/(2g),\qquad (1-f_{x_n})p_n\le1-1/(2s_n).
+\end{equation}
+In fact the first bound follows by retaining the diagonal and
+replacing its Green numerator by $\omega_n s_n$; the other two follow
+from $Z_n(x)\le s_n+1/2$, $s_n\ge1$ and $1-f_{x_n}\ge g$.
+Since $s_n\le Z_n\le(3/2)s_n$, the same Green-factor comparison as
+above gives $s_n-1\ge(2/3)gD\sqrt{\pi t/(2x_n)}\sqrt{s_n}$.
+It follows that the true width is at least
+$w_n=\max\{bt^2,\pi t x_n\}$ with $b=b_0 D^2$.
+
+Use $u_n=\min(x_n,t)$ and $h_n=u_n^{-1/2}$ as Schur weights. For
+$n,m\ge0$, $h_m/h_n\le\sqrt{2|n-m|+1}$. In the even phonon row, the
+diagonal differs from the odd one by $2f_{x_n}p_n$. For each positive
+transfer $j$, there are at most two direct off-diagonal terms and one
+reflected off-diagonal term, with weight ratio at most
+$\sqrt{2j+1}\le\sqrt{3j}$. Thus \eqref{eq:finite-Schur-diag} and
+$f_j\le 1/(4\pi^2t^2j^2)$ bound the even phonon row ratio by
+$1-1/(2s_n)+P_0/t^2$.
+
+For each screened fold, \eqref{eq:finite-radial-gap} gives
+$C_{\rm rad}w_m^{-3/2}$ before multiplying by $t$. Since
+$h_m\le x_m^{-1/2}+t^{-1/2}$, the sum of the two weighted Coulomb
+rows, divided by $h_n$, is bounded by
+$V_D\sqrt{u_n}/t^{3/2}$, where
+\[
+ V_D=C_{\rm b}\left(\frac2{b^{3/2}}+\frac3{\sqrt\pi b}
+                          +\frac3{\pi\sqrt b}\right).
+\]
+To see the constants, bound the sum of
+$F(x_m)=\max(bt^2,\pi tx_m)^{-3/2}(x_m^{-1/2}+t^{-1/2})$ by
+$F(1)+\int_0^\infty F(x)\dd x$, using monotonicity and summing over
+all positive integers. The first term is at most $2b^{-3/2}t^{-5/2}$.
+Splitting at $x=bt/\pi$ gives $3t^{-5/2}/(\sqrt\pi b)$ and
+$3t^{-5/2}/(\pi\sqrt b)$ for the two parts of the weight in the
+integral, respectively. Finally $C_{\rm b}=2C_{\rm rad}$.
+
+Apply the triangle inequality to the actual combined kernel in
+\eqref{eq:gap}, denoting its absolute-kernel operator by $|\mathcal L_t|$.
+From \eqref{eq:finite-normal-upper},
+$1/s_n\ge\sqrt{u_n}/(\sqrt t+Q_Dt)$. The resulting full row bound is
+\begin{align*}
+ (|\mathcal L_t|h)_n(x)/h_n&\le 1-\sqrt{u_n}\,\Delta(t),\\
+ \Delta(t)&=\frac1{2(\sqrt t+Q_Dt)}-\frac{P_0}{t^2}-\frac{V_D}{t^{3/2}}.
+\end{align*}
+Indeed $\sqrt{u_n}\ge1$, so the displayed estimate also bounds the
+unweighted phonon penalty $P_0/t^2$. Put
+\[
+ t_0=\max\{t_*,T_{\delta,D},Q_D^{-2},8Q_DP_0,64Q_D^2 V_D^2\}.
+\]
+For $t>t_0$, $\sqrt t<Q_Dt$ and each penalty is $<1/(8Q_Dt)$,
+so $\Delta(t)>0$. As $1/\sqrt t\le h_n\le1$, this is a strict
+contraction in the equivalent bounded-gap norm weighted by $h$.
+It is also a strict operator-norm bound on the symmetric Hilbert
+space with input measure $\dd\mu_m=t\rho_D(y)\dd y/[(\omega_mZ_m(y))^2+y^2]$,
+by the symmetric Schur test. Neither conclusion drops a screened fold.
+
+For the bounded-plasma class, $t_*\le T_0$, $V_D\le v_{\rm b}/D$, and
+$2k_0^2D^2\le Q_D\le q_0D^2$. Substitution gives $t_0\le C_{\rm up}D^2$.
+Without the common plasma bound the same proof gives
+$t_0\le\max\{P,C_{\rm fix}D^2\}$, where $C_{\rm fix}$ is the expression
+for $C_{\rm up}$ with $T_0$ replaced by $1$ ($2/\pi<1$). This is
+pointwise in $D,P$ and requires no uniform positive lower plasma bound.
+
+\subsection{A lower trial at \texorpdfstring{$t=s_0D^2$}{t = s0 D squared}}\label{sec:finite-trial}
+In the uniform width window define
+\begin{align*}
+ \alpha&=at^{-2},& \varepsilon&=e/(D^2t),&
+ h&=h_0D^{-3/2}t^{-5/4},& v_0&=v_1D^{-4}t^{-2},& \eta&=4h+v_0,\\
+ r_n&=\sqrt{2x_nB_n/(\pi D^2t)},& P_n&=t I_n.
+\end{align*}
+The width floor gives $C_n/Z_n\le h$. If $h\le1/2$, then
+$B_n\ge Z_n/2$ and $\omega_n B_n\ge cD^2t^2/2$, so
+$C_n/B_n\le2h$ and $E/(\omega_n B_n)\le v_0$. In particular $r_n\ge l$.
+The bound $B_n\le Z_n\le1+K_0D^2t/\sqrt{x_n}$ gives
+$r_n\le R\sqrt{x_n}$. With $\eta\le1/2$, the exact comparison equations are
+\begin{equation}\label{eq:finite-scaled-normal}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m(1+\theta_m),\quad
+ P_n=(1+\zeta_n)/r_n,\qquad |\theta_m|,|\zeta_n|\le\eta.
+\end{equation}
+Indeed the true-to-reference Green factor ratio is between
+$(1+2h)^{-1}$ and $1+2h$ and the corresponding inverse denominator
+ratio is between $(1+2h)^{-2}$ and $1$. The scalar factor from
+\eqref{eq:finite-scalar} is between $1$ and $1+v_0$. For the Green
+comparison its upper error is $2h+v_0+2hv_0\le4h+v_0$; for the
+inverse denominator its lower error is at most $4h$. Evaluating
+$J_D$ at $E=0$ and width $\omega_m B_m$ gives
+$\pi^2D^2t r_m/2$, and $tJ_D(\omega_mB_m)/(\omega_m B_m)$ at $E=0$
+is $1/r_m$. This yields \eqref{eq:finite-scaled-normal}, including
+both the free term and the true Coulomb normal correction.
+
+The first relation gives $\sum_m w_{nm}r_m\le2r_n^2$. Subtract $r_n$
+and separate the diagonal. With $f_j\le\alpha/j^2$ for $j\ge1$ and
+$\sqrt{x_m}\le\sqrt{x_n}\sqrt{1+2|m-n|}$, this gives
+\begin{equation}\label{eq:finite-r-error}
+ |r_n-1|\le \frac{\varepsilon x_n+\alpha R\sqrt{x_n}(1+H)
+                           +2\eta R^2x_n}{l}.
+\end{equation}
+Let $E_n$ be the minimum of this bound and $1+R\sqrt{x_n}$. For
+$m\ne n$ put $a_{nm}^{-}=|n-m|^{-2}-(n+m+1)^{-2}\ge0$. Expanding
+$f_j=\alpha/(j^2+\alpha)$ gives
+\begin{equation}\label{eq:finite-odd-expansion}
+ |w_{nm}-\alpha a_{nm}^{-}|\le\alpha^2(|n-m|^{-4}+(n+m+1)^{-4}),
+ \qquad |f_{x_n}-\alpha/x_n^2|\le\alpha^2/x_n^4.
+\end{equation}
+For $n=0,1$, the off-diagonal $a^-_{nm}$ row sums are $1$ and $19/9$.
+The first telescopes, and the second is
+$(1+\zeta(2))-(\zeta(2)-1-1/9)$. For a partial sum through index
+$K\ge2$ the respective exact tails are $(K+1)^{-2}$ and
+$\sum_{j=K}^{K+2}j^{-2}$. The coefficients
+$\beta_n=-x_n^{-2}+\sum_{m\ne n}a_{nm}^{-}$ are thus $\beta_0=0$ and $\beta_1=2$.
+Subtracting $\alpha\beta_nr_n$ from $r_n^2-r_n$, the linear part becomes
+$\alpha\sum_{m\ne n}a^-_{nm}(r_m-r_n)$. Using
+\eqref{eq:finite-odd-expansion}, the row error is bounded by
+$\alpha^2 R H_4\sqrt{x_n}$: there are at most two indices at any
+nonzero distance and the reflected denominator is no smaller than
+that distance. Since the $a^-_{nm}$ row sums are at most $3$,
+dividing by $r_n\ge l$ proves
+\begin{equation}\label{eq:finite-block-r}
+ |r_n-1-\alpha\beta_n|\le F_n:=\frac{\varepsilon x_n+2\eta R^2x_n
+       +\alpha(3E_n+\sum_{m\ne n}a_{nm}^{-}E_m)
+       +\alpha^2RH_4\sqrt{x_n}}{l},\qquad n=0,1.
+\end{equation}
+
+At $t=q^4D^2$, the exact scalings are
+\[
+ \alpha=aq^{-8}D^{-4},\quad \varepsilon=eq^{-4}D^{-4},\quad
+ h=h_0q^{-5}D^{-4},\quad v_0=v_1q^{-8}D^{-8}.
+\]
+For $D\ge D_2$, $t\ge T_0$, $h,\eta\le1/2$ and $\alpha\le q^2$.
+Indeed $D\ge q^{-1}\ge1$, so $\eta\le z q^{-8}D^{-4}$, and the
+corresponding three power thresholds in $D_2$ imply the stated
+bounds. Also
+\begin{equation}\label{eq:finite-endpoint-ratios}
+ \varepsilon/\alpha=(e/a)q^4,\qquad
+ \eta/\alpha\le(z/a)q^3,
+\end{equation}
+where $D^{-4}\le q^4\le q^3$ is used for the $v_0$ contribution. In
+particular \eqref{eq:finite-r-error} gives $E_n\le\alpha Vx_n$ for
+all $n$ and $E_n\le\alpha U$ for $n=0,1$.
+
+For $n=0,1$ and $K\ge4$,
+\begin{align*}
+ \sum_{0\le m\le K,\,m\ne n}\frac{x_m}{|n-m|^2}&\le100\sqrt K,\\
+ \sum_{m>K}\frac{1+R\sqrt{x_m}}{|n-m|^2}&\le100(1+R)/\sqrt K.
+\end{align*}
+For the first bound $m\le3$ contributes at most $16$ and for $m\ge4$
+the summand is at most $12/m$; use $\sum_{m\le K}m^{-1}\le2\sqrt K$.
+For the second use $|n-m|\ge m/2$, $x_m\le3m$ and integrate
+$m^{-2}$ and $m^{-3/2}$ from $K$ to infinity. Take
+$K=\lceil q^{-1}\rceil$, so $4\le K\le 2/q$. As $100\sqrt2<150$,
+\begin{equation}\label{eq:finite-weighted-tail}
+ \sum_{m\ne n}a_{nm}^{-} E_m\le150\alpha V/\sqrt q+100(1+R)\sqrt q.
+\end{equation}
+This split is independent of $D$ and no indices are discarded.
+
+Put $F=\max(F_0,F_1)$, $U_{\rm act}=\max(E_0,E_1)$, and
+$\mathcal E=F+U_{\rm act}^2/l+\eta/l$. The identity
+$1/r_n=1-(r_n-1)+(r_n-1)^2/r_n$ and
+\eqref{eq:finite-scaled-normal} give
+$|P_n-(1-\alpha\beta_n)|\le\mathcal E$ for $n=0,1$.
+Substitute \eqref{eq:finite-endpoint-ratios} and
+\eqref{eq:finite-weighted-tail} into \eqref{eq:finite-block-r} and
+use $U_{\rm act}\le\alpha U$ and $\alpha\le q^2$. Since
+$q^4,q^3,q^2,q^{3/2}\le\sqrt q$, this gives
+\begin{equation}\label{eq:finite-endpoint-budget}
+ \frac{\mathcal E}{\alpha}\le\sqrt q\left[
+ \frac{3e/a+6zR^2/a+100(1+R)+3U+150V+RH_4\sqrt3}{l}
+      +\frac{U^2}{l}+\frac{z}{la}\right].
+\end{equation}
+
+On the subspace of energy constants at $n=0,1$ in the Hilbert space
+of the preceding subsection, the normalized basis has values
+$P_n^{-1/2}$ in its supported component. In that basis the phonon
+compression has entries $(f_{|n-m|}+f_{n+m+1})\sqrt{P_nP_m}$.
+Its difference from $I+\alpha M_2$, where
+\[
+ M_2=\begin{pmatrix}1&5/4\\5/4&-17/9\end{pmatrix},
+\]
+has diagonal errors bounded by $(1+\alpha)\mathcal E+3\alpha^2$
+and off-diagonal error bounded by
+$2\alpha^2+(5/4)\alpha(2\alpha+\mathcal E)$. For the diagonal insert
+$|P_n-(1-\alpha\beta_n)|\le\mathcal E$ and use
+$|f_{x_n}-\alpha/x_n^2|\le\alpha^2/x_n^4$ and $\beta_n\le2$. For the off-diagonal,
+$|(f_1+f_2)-(5/4)\alpha|\le2\alpha^2$, and the geometric mean of the
+positive masses lies between them, so
+$|\sqrt{P_0P_1}-1|\le2\alpha+\mathcal E$. The absolute row sums of
+the error are at most $(1+3\alpha)\mathcal E+8\alpha^2$.
+Since $t\ge1$ gives $\alpha\le a$, the norm bound divided by $\alpha$
+is at most $J\sqrt q\le16/45$, by \eqref{eq:finite-endpoint-budget}
+and the choice of $N$.
+
+For the two-index screened Coulomb compression, the absolute row
+with respect to $\dd\mu$ is at most
+$4C_{\rm rad}t(cD^2t^2)^{-3/2}=\alpha C_0D^{-3}$ by
+\eqref{eq:finite-radial-gap} (two folds and two input indices).
+Symmetry and the Schur test give the same bound in norm, hence at
+most $16\alpha/45$ for $D\ge D_2$. This is only an estimate of the
+compression, not a full-index Coulomb estimate. The vector $(1,1/2)$
+has Rayleigh quotient $64/45$ for $M_2$ (whose determinant is
+$-497/144$). The full signed operator on this trial therefore has
+Rayleigh quotient at least
+\[
+ 1+\alpha(64/45-16/45-16/45)=1+32\alpha/45>1.
+\]
+
+\subsection{From the trial to a bounded-gap solution}
+Fix $D,P$ and work at temperatures $t\ge T_0$ in the preceding
+bounded-plasma setting. With $d_m=[(\omega_mZ_m)^2+y^2]^{-1}$ the
+pairing operator $\mathcal L_t$ is symmetric in
+$\bigoplus_m L^2(\dd\mu_m)$, $\dd\mu_m=t\rho_D d_m\dd y$.
+Multiplying by $\sqrt{t\rho_D d_m}$ identifies it with an operator on
+a fixed direct sum of unweighted $L^2(\dd y)$ spaces. The bound $Z\ge1$
+gives $\sum_m d_m(p)\le C/(1+p^2)$ locally uniformly in $t>0$: for
+bounded $p$ sum the inverse squared frequencies; for large $p$ use
+$|y|\gtrsim p^2$ and compare $\sum_m [c(2m+1)^2+c'p^4]^{-1}$ with its
+integral. In particular $\sum_m\dd\mu_m\le C\min(p^2,1)\dd p$ and
+$\int\dd\mu_m\le C/\sqrt{x_m}$, the latter by
+\eqref{eq:finite-scalar} with width $\pi t x_m$.
+
+The Coulomb part is Hilbert-Schmidt. Its squared kernel integral
+is bounded by a constant times
+\[
+ \int_0^\infty\!\int_0^\infty
+ \frac{\min(k^2,1)\min(p^2,1)}{k^2p^2}
+      \log^2\!\frac{k+p}{|k-p|}\,\dd k\dd p.
+\]
+To check this integral, use symmetry and take $k\le p$. For $p\le2$
+the prefactors are at most one and $k=up$ gives an integrable
+logarithmic singularity at $u=1$. For $k\le1$, $p>2$ the logarithm is
+$O(k/p)$. For $1\le k\le p$, substitution $k=up$ bounds the integral
+by a constant times $\int_1^\infty p^{-3}\dd p$ times the integral
+of $u^{-2}\log^2((1+u)/(1-u))$ on $(0,1)$. For the phonon part,
+energy averaging through the normalized constants gives the even
+frequency matrix with entries $(f_{|m-n|}+f_{m+n+1})\sqrt{P_nP_m}$.
+The tail-to-tail norm is bounded by $2(1+2\sum_{j\ge1}f_j)
+\sup_{m\ge L}P_m$ with a frequency cutoff $L$; the other blocks are
+finite rank. Hence the phonon part, and therefore the full operator,
+is compact.
+
+The conjugated operators are continuous in norm on the temperature
+interval used for the crossing. On a compact subinterval of
+$t\ge t_*$ choose a common invariant normal box $[1,\mathcal B]$ using
+the bounds on $U_t,V_t$ above. In log variables the normal map is a
+contraction with factor $1-1/\mathcal B$: the logarithmic derivative
+of each Green factor in $Z$ has absolute value at most one, and the
+nonnegative normal coefficients give the factor
+$((\mathcal T Z)_n-1)/(\mathcal T Z)_n\le1-1/\mathcal B$. The normal
+map is locally continuous in $t$ uniformly on that box. For fixed
+input, $t\partial_t$ of each Lorentzian is bounded in magnitude by
+twice the Lorentzian; $t\partial_t$ of the Green factor is bounded
+by that factor. Bound the two absolute derivative folds by twice
+the direct majorants in \eqref{eq:finite-normal-rows}, uniformly on
+the compact interval; $t/\omega_n$ is constant in $t$. Thus the
+free-initialized fixed point is continuous in the bounded normal
+norm. The Coulomb kernel on the conjugated Hilbert space is then
+continuous in Hilbert-Schmidt norm by dominated convergence using
+the preceding integral. The phonon operator is likewise continuous:
+its tail-to-tail estimate is uniform on compact temperature
+intervals, its finitely many head rows have uniformly summable
+squared tails, and finite blocks and their normalized energy
+factors converge by dominated convergence.
+
+The top spectral value is continuous by the variational principle.
+It is above $1$ at $t=s_0D^2$ and below $1$ at a higher finite
+temperature by Section~\ref{sec:finite-schur}, so at an intermediate
+temperature it equals $1$. Compact self-adjointness gives a unit-
+eigenvalue vector. To see that it is bounded, extend its components
+as radial functions in three-dimensional momentum and put
+$Q(p)=\sum_m d_m(p)|\phi_m(p)|$. Cauchy-Schwarz and
+$\sum_m d_m(p)\le C/(1+p^2)$ give $Q\in L^2(\mathbb R^3)$ since
+$\rho_D\dd y$ is proportional to $p^2\dd p$. The phonon output is
+uniformly bounded by Cauchy-Schwarz, as
+$\sup_n\sum_m(f_{|n-m|}+f_{n+m+1})^2P_m<\infty$. Both Coulomb folds
+are dominated by a constant times $\mathcal V=|\cdot|^{-2}*Q$, which
+belongs to $L^6(\mathbb R^3)$ by the Hardy-Littlewood-Sobolev
+inequality. The eigen-equation gives
+$|\phi_n(p)|\le C(1+\mathcal V(p))$ and hence
+$Q(p)\le C(1+\mathcal V(p))/(1+p^2)$. The convolution of the constant
+part with $|\cdot|^{-2}$ is uniformly bounded by radial rearrangement.
+For the remaining part use H\"older with exponents $6$ and $6/5$ and
+\[
+ \sup_k\int_{\mathbb R^3}
+     \big[(1+|p|^2)^{-1}|p-k|^{-2}\big]^{6/5}\dd^3p<\infty.
+\]
+The supremum is at $k=0$ by the same ball-overlap argument; the
+integrand there behaves as $|p|^{-12/5}$ at zero and $|p|^{-24/5}$
+at infinity. Thus the right hand side of the gap equation is
+uniformly bounded in $n$ and momentum. The eigenvector has a bounded
+representative, as required by the definition of $t_{\rm lin}$.
+This proves the lower bound in Theorem~\ref{thm:finite-d}; the upper
+bound was proved in Section~\ref{sec:finite-schur}. The argument does
+not use an asymptotic spectral limit or temperature monotonicity.
+
+\section{Exact rational proof of the enclosure}\label{sec:rational-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:certificate}]
+In this section set
+\begin{align*}
+ L&=\frac{131117}{2500000},& U&=\frac{131119}{2500000},\\
+ p&=\frac{3141592653589793}{10^{15}},&
+ q&=\frac{3141592653589794}{10^{15}},\\
+ (N,M,d)&=(60,120,10^{-11}).&&
+\end{align*}
+Here $U-L=1/1250000$. Let $W,V$ be the rational vectors from
+Table~\ref{tab:vectors}, that is, its integers divided by $10^{16}$.
+Extend $W$ by zero to $w$, and extend $V$ to $v$ by $v_i=10/(i+1)^3$
+for $i\ge N$. The finite comparisons below give $0<V_i\le1$; thus
+$v$ is strictly positive and the appended tail gives even
+$v\in\mathcal D(X)$.
+
+\paragraph{Enclosure of $\pi$.}
+For $a=\arctan(1/5)$ and $b=\arctan(1/239)$, the double-angle formula
+gives $\tan(2a)=5/12$, $\tan(4a)=120/119$, and then
+$\tan(4a-b)=1$. The angle is in $(0,\pi/2)$ since $a>b>0$ and
+$4a<4/5<\pi/2$. Hence $\pi=16a-4b$. For integers $r>1$ and $k\ge1$,
+put $S_k(r)=\sum_{j=0}^{k-1}(-1)^j/[(2j+1)r^{2j+1}]$.
+The first $k$ terms and their sum plus the next term bound
+$\arctan(1/r)$ on either side by the alternating-series estimate.
+Using $k=20$ for $r=5$ and $k=8$ for $r=239$, the exact comparisons
+in the code below give $p<\pi<q$, reversing the bounds on the
+second arctangent because its coefficient is negative.
+
+\paragraph{Lower sign.}
+With $a_{ij}=|i-j|^{-2}+(i+j+1)^{-2}$ for $i\ne j$, put
+$D_i(\gamma,s)=x_i^{-2}-2H_i-8\gamma s x_i$ where
+$H_i=\sum_{j=1}^i j^{-2}$. Let $K^-(L)$ have off-diagonal $a_{ij}$
+and diagonal $D_i(q,L)$. Then $K_L\ge K^-(L)$ in form order.
+The code evaluates the exact rational
+\[
+ \sum_{i<N}D_i(q,L)W_i^2+2\sum_{0\le j<i<N}a_{ij}W_iW_j
+       =\langle w,K^-(L)w\rangle>0.
+\]
+Thus the Rayleigh quotient for $K_L$ on $w$ is positive, and
+$\sup\sigma(K_L)>0$.
+
+\paragraph{Upper sign, finite rows and their tails.}
+Use the operator $K^+(U)$ with diagonal $D_i(p,U)$ and off-diagonal
+$a_{ij}$, so $K_U\le K^+(U)$. For every $i<M$ the exact code checks
+\begin{equation}\label{eq:cert-finite-row}
+ D_i(p,U)v_i+\sum_{j<M,\,j\ne i}a_{ij}v_j+R_i\le-dv_i,
+ \qquad
+ R_i=\begin{cases}
+  20/[(M+1)^3(M-i-1)],&i<M-1,\\
+  40/(M+1)^3,&i=M-1.
+ \end{cases}
+\end{equation}
+Indeed each $j\ge M$ has $v_j\le10/(M+1)^3$ and
+$a_{ij}\le2/(j-i)^2$. The sum of $k^{-2}$ starting at $k=M-i\ge2$
+is at most $1/(M-i-1)$, by integration from $M-i-1$. Starting at
+$1$ it is at most $1+\int_1^\infty x^{-2}\dd x=2$; this supplies
+exactly the adjacent-index case. Also
+$\sum_{i\ge N}10/(i+1)^3\le 10/(2N^2)$ by integration from $N$.
+The finite check $\sum_{i<N}V_i+10/(2N^2)<2$ therefore yields
+$S:=\sum_{i\ge0}v_i<2$.
+
+\paragraph{All rows beyond the finite check.}
+For $n\ge M$, first sum over $j<n/2$, where each reciprocal square
+is at most $4/n^2$. This part is at most $8S/n^2<16/n^2$. In the
+remaining indices $j\ge n/2$, excluding $j=n$, $j\ge60$ and
+$v_j\le80/(n+1)^3$. The full off-diagonal row sum is at most $5$:
+the direct terms sum to at most $2\sum_{k\ge1}k^{-2}\le4$, the
+reflected terms to at most $\sum_{k\ge2}k^{-2}\le1$. Thus this part
+is at most $400/(n+1)^3$. The diagonal has $x_n^{-2}-2H_n\le0$ for
+$n\ge1$, and $8pU\cdot10>12$ by the rational comparisons $p>3$ and
+$U>1/20$. Using $(n+1)^3/n^2\le n+4$ for $n\ge4$, we get
+\begin{equation}\label{eq:cert-infinite-row}
+ \frac{(K^+(U)v)_n}{v_n}<\frac{16(n+4)+400-12(2n+1)}{10}
+                      \le-1\le-d\qquad(n\ge120).
+\end{equation}
+For the penultimate bound, $16M+474<24M+12$ at $M=120$, and the gap
+only increases with $n$. Together with \eqref{eq:cert-finite-row}
+this proves $(K^+(U)v)_i\le-dv_i$ on every row.
+
+\paragraph{The infinite quadratic form.}
+For all finitely supported $u$, the ground-state identity is
+\begin{equation}\label{eq:cert-ground-state}
+ \langle u,-K^+(U)u\rangle
+ =\sum_i\frac{-(K^+(U)v)_i}{v_i}|u_i|^2
+ +\frac12\sum_{i\ne j}a_{ij}v_iv_j
+              \left|\frac{u_i}{v_i}-\frac{u_j}{v_j}\right|^2.
+\end{equation}
+Expanding the square, the diagonal terms from the sum cancel
+$-\sum_{j\ne i}a_{ij}v_j|u_i|^2/v_i$ in the first term, and the
+mixed terms give the off-diagonal quadratic form of $-K^+(U)$.
+The row products converge by positivity and the row bounds above;
+only finitely many rows with $u_i\ne0$ are needed to justify this
+expansion. It follows that $-K_U\ge -K^+(U)\ge dI$ on finite
+sequences. The off-diagonal matrix is bounded by its absolute row
+sum, and the remaining bounded diagonal is $x_i^{-2}-2H_i$. Thus
+finite sequences are a form core: truncation converges in the norm
+of $\mathcal D(X^{1/2})$ since $\sum_i x_i|u_i|^2<\infty$ there.
+Closure proves $\sup\sigma(K_U)\le-d<0$. The unique strictly
+decreasing top crossing in Lemma~\ref{lem:crossing} now gives
+$L<s_*<U$. This calculation concerns the explicit operator, not
+its identification with the exact pairing onset.
+\end{proof}
+
+\subsection{Exact finite computation and auxiliary bounds}
+The following Python specification uses only integer and rational
+arithmetic; supply the two integer columns of Table~\ref{tab:vectors}
+as the arguments \texttt{Vint,Wint}, in order of increasing index.
+The trial result is checked against the exact reduced fraction
+from the certificate, not against rounded eigenvalues. The two
+auxiliary computations at the end reproduce the reported
+finite-section diagnostics and are not needed for the sign proof.
+
+\begin{verbatim}
+from fractions import Fraction as F
+
+def certificate(Vint, Wint):
+    N, M = 60, 120
+    L, U = F(131117, 2500000), F(131119, 2500000)
+    p, q = F(3141592653589793, 10**15), F(3141592653589794, 10**15)
+    d = F(1, 10**11)
+    assert len(Vint) == len(Wint) == N
+    assert all(type(z) is int for z in (*Vint, *Wint))
+    assert U - L == F(1, 1250000) <= F(1, 10**6)
+
+    def atan_bounds(r, k):
+        a = sum(F((-1)**j, (2*j+1)*r**(2*j+1)) for j in range(k))
+        b = a + F((-1)**k, (2*k+1)*r**(2*k+1))
+        return min(a, b), max(a, b)
+
+    a, b = atan_bounds(5, 20)
+    c, e = atan_bounds(239, 8)
+    assert p < 16*a - 4*e and 16*b - 4*c < q
+    assert p > 3 and U > F(1, 20) and 0 < d <= 1
+    assert 16*M + 474 < 24*M + 12
+
+    H = [F(0)]
+    for i in range(1, M):
+        H.append(H[-1] + F(1, i*i))
+
+    def off(i, j):
+        return F(1, (i-j)**2) + F(1, (i+j+1)**2)
+
+    def diag(i, gamma, s):
+        x = 2*i + 1
+        return F(1, x*x) - 2*H[i] - 8*gamma*s*x
+
+    V = [F(z, 10**16) for z in Vint]
+    W = [F(z, 10**16) for z in Wint]
+    assert all(0 < z <= 1 for z in V)
+    assert sum(V) + F(10, 2*N*N) < 2
+    trial = sum(diag(i, q, L)*W[i]**2 for i in range(N))
+    trial += sum(2*off(i, j)*W[i]*W[j]
+                 for i in range(N) for j in range(i))
+    numerator = int(
+        "5514221165504605311558425464759684613880"
+        "2688252210693194924246034550639884578796"
+        "2218632247377707775649730429211796293700"
+        "97939470470345820780889")
+    denominator = int(
+        "5576916312133975082086711888886383782693"
+        "0093067073058244496265436858923566506463"
+        "8292673418219251562500000000000000000000"
+        "0000000000000000000000000000")
+    assert trial == F(numerator, denominator) > 0
+    v = V + [F(10, (i+1)**3) for i in range(N, M)]
+    for i in range(M):
+        row = diag(i, p, U)*v[i]
+        row += sum(off(i, j)*v[j] for j in range(M) if i != j)
+        tail = (F(20, (M+1)**3*(M-i-1)) if i < M-1
+                else F(40, (M+1)**3))
+        assert row + tail <= -d*v[i], i
+
+    tail_c = 8*p*U*(2*N+1) - 6
+    assert tail_c == F(47967620944670848272407,
+                       312500000000000000000) > 0
+    first = -diag(0, p, U)
+    assert first == F(99422487146040068367, 312500000000000000000)
+    scale = 10**12
+    lower = [[(scale*(-off(i, j) if j != i else -diag(i, p, U))) // 1
+              for j in range(i+1)] for i in range(N)]
+    for k in range(N):
+        pivot = lower[k][k]
+        assert pivot > 0
+        if k:
+            assert pivot > scale*first
+        for i in range(k+1, N):
+            assert lower[i][k] < 0
+            for j in range(k+1, i+1):
+                prod = lower[i][k]*lower[j][k]
+                lower[i][j] -= (prod + pivot - 1) // pivot
+    return (L, U, trial, tail_c, F(25), first, p, q)
+\end{verbatim}
+
+For the auxiliary block bounds, split the comparison operator
+$K^+(U)$ after its first $N$ indices. Its tail block satisfies
+$C\le-cI$ with $c=8pU(2N+1)-6>0$, by the off-diagonal row bound $5$
+and $x_i^{-2}-2H_i\le1$. Its off-block $B$ has row and column
+sums at most $5$, hence $\|B\|^2\le25$. These bounds are \emph{not}
+used to shift the head block uniformly in the upper certificate.
+
+For the auxiliary minimum pivot, let $G=-P_NK^+(U)P_N$ be the
+rational head matrix with $P_N$ the projection onto its first $N$
+coordinates. Its first exact $LDL^{\mathsf T}$ pivot is $8pU-1$, whose exact rational value is checked in the code above. The integer
+array starts at the entrywise floor of $10^{12}G$. At each step,
+the scaled array divided by $10^{12}$ is entrywise no greater than
+the corresponding exact Schur complement. To show this inductively,
+the exact remaining off-diagonal entries stay negative, since
+elimination subtracts a product of two negative entries divided
+by a positive pivot. Both computed and exact pivots are positive
+(the computed one by the check and the exact one by comparison).
+The lower matrix's pivot-column magnitudes are at least the exact
+magnitudes, and its pivot is no larger; the quotient it subtracts
+is thus no smaller, and upward rounding of that quotient preserves
+the lower bound. Consequently each later exact pivot exceeds the
+first, by the strict integer comparison in the loop. This is the
+exact minimum pivot of the finite matrix, not a pivot approximation
+or an estimate of the infinite spectral gap.

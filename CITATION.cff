@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: Please cite the preprint and this software supplement.
+type: software
+title: 'Exact rational replay for A spectral limit for a dynamically screened pairing onset'
+version: 1.0.0
+license: Apache-2.0
+authors:
+  - family-names: Rens
+    given-names: Davis
+    affiliation: SuperMatics Inc.
+    orcid: 'https://orcid.org/0000-0001-5839-5197'
+    website: 'https://github.com/davrens101'
+doi: 10.5281/zenodo.24694267
+url: 'https://supermatics.io/research/dynamically-screened-spectral-limit'
+repository-code: 'https://github.com/SuperMatics-Inc/dynamically-screened-spectral-limit'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24694259
+    description: Preprint
+preferred-citation:
+  type: article
+  title: 'A spectral limit for a dynamically screened pairing onset'
+  authors:
+    - family-names: Rens
+      given-names: Davis
+      affiliation: SuperMatics Inc.
+      orcid: 'https://orcid.org/0000-0001-5839-5197'
+      website: 'https://github.com/davrens101'
+  doi: 10.5281/zenodo.24694259
+  year: 2026
+  version: 1.0.0

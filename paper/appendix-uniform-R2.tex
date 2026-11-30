@@ -1,0 +1,555 @@
+\section{Proof of the plasma-uniform onset limit}\label{sec:uniform-proof}
+
+We use the exact model of Section~\ref{sec:model}, with $D\ge1$,
+$H=m=\lambda_{\rm ph}=\Omega=1$, $k_F=\sqrt2/D$, $E=D^{-2}$,
+$\rho_D(y)=D\sqrt{y+E}$, and fixed $\epsilon_b>0$. The plasma energy
+$P$ is independent of $k_F$ and can be any finite positive number.
+All energy inequalities are understood almost everywhere. We use
+Theorem~\ref{thm:normal-branch} to identify the fixed point with the
+limit from one, and Theorem~\ref{thm:gap-spaces} for the compact
+self-adjoint full operator, continuity in $t$, and both directions of
+unit-eigenfunction equivalence. These are fixed-parameter results: for
+each application $D,P$ are finite and positive, the single phonon has
+positive strength and energy, and $\mathcal E(q)\ge P$. Their constants
+need not be uniform in $P$. The estimates below, in contrast, are common
+to all finite $P>0$.
+
+\subsection{Static integrability and the two signs}
+
+Write $x_n=2n+1$, $\omega_n=\pi t x_n$, $\alpha=(4\pi^2t^2)^{-1}$, and
+$p(y)=\sqrt{2(y+E)}$. The retarded multiplier and its static majorant are
+\[
+ F_j(q)=\frac1{1+q^2/[k_{\rm TF}^2 L(q/(2k_F))]+(2\pi tj/P)^2},
+ \qquad F_\infty(q)=F_0(q).
+\]
+Here the subscript $\infty$ indicates removal of the dynamic term,
+not a limit as $j\to\infty$. Thus $R_j=N(0)\langle v F_j\rangle$;
+write $R_\infty=N(0)\langle vF_\infty\rangle=R_0$. To check the
+static majorant, the logarithm series in $L$ gives
+\[
+ L(u)=1-\sum_{j\ge1}\frac{u^{2j}}{(2j-1)(2j+1)}\quad(0\le u<1),
+ \qquad
+ L(u)=\sum_{j\ge1}\frac{u^{-2j}}{(2j-1)(2j+1)}\quad(u>1).
+\]
+The coefficient sum is $1/2$ by telescoping. With the continuous
+values at zero and one, $0<L(u)\le1$ for finite $u$. Consequently
+$0\le F_j\le F_\infty\le (1+q^2/k_{\rm TF}^2)^{-1}$ and
+$0\le S_j,R_j\le A$.
+
+In the full band $\rho_D(y)\dd y=(p^2/k_F)\dd p$. Multiplying by
+$N(0)=k_F/(2\pi^2)$ and undoing the normalized spherical average in
+$v(q)=4\pi/(\epsilon_b q^2)$ gives the three-dimensional convolution
+coefficient $1/(2\pi^2\epsilon_b)$, also the normalization in
+\eqref{eq:normal-angular}. In particular at zero outgoing momentum the
+bare radial weight is $2\dd p/(\pi\epsilon_b)$. Translation of the
+incoming momentum by the outgoing vector gives, for every $k$,
+\begin{align}
+ \int_{-E}^{\infty}\rho_D(y)R_\infty(k,p(y))\dd y
+ &\le \frac{4\pi}{2\pi^2\epsilon_b}\int_0^\infty
+               \frac{\dd q}{1+q^2/k_{\rm TF}^2}
+ = \frac{k_{\rm TF}}{\epsilon_b}=\sigma D^{-1/2},\label{eq:uniform-static}\\
+ \sigma&=\frac{1}{\epsilon_b}\sqrt{\frac{4\sqrt2}{\pi\epsilon_b}} .\notag
+\end{align}
+This integrates the entire static majorant, with no momentum cutoff.
+
+For fixed momenta put $d_{nm}=R_{|n-m|}-R_{n+m+1}$. At each transfer
+momentum $F_j$ decreases with $j$ and tends to zero for finite $P$.
+The same ordering and limit hold after the angular average away from
+the logarithmic diagonal, by domination by $v$. Thus $0\le d_{nm}\le
+R_0$, and cancellation in a finite row followed by its limit gives
+$\sum_m d_{nm}=R_0+2\sum_{j=1}^n R_j\le x_nR_0$. In fact for a cutoff
+$M\ge2n$ the remaining subtracted terms are $R_{M-n+1},\ldots,R_{M+n+1}$.
+For the decreasing weight $1/x_m$, these two bounds on $d_{nm}$ imply
+\begin{equation}\label{eq:uniform-odd-row}
+ \sum_m\frac{d_{nm}}{x_m}
+ \le R_0\sum_{m=0}^{x_n-1}\frac1{2m+1}\le2R_0\sqrt{x_n}.
+\end{equation}
+Indeed the total mass outside the first $x_n$ entries is at most the
+unused capacity $\sum_{m<x_n}(R_0-d_{nm})$ inside them. The weight
+outside is no larger than the smallest weight inside. The last
+inequality follows by bounding the summand by $(2m+1)^{-1/2}$ and
+comparing the decreasing sum to $1+\int_0^{x_n-1}(2u+1)^{-1/2}\dd u$.
+The same comparisons hold before angular averaging for the multipliers.
+
+The odd normal fold contains $+d_{nm}$: the bare interaction cancels
+from that difference. The even pairing fold in \eqref{eq:gap} contains
+$+R_{|n-m|}+R_{n+m+1}-2A$ in addition to the phonons. In particular,
+positivity of the normal odd fold does not imply that it increases
+with $P$: for a nonzero fixed transfer momentum $F_0$ is independent
+of $P$ and $F_1$ increases with $P$, so $F_0-F_1$ decreases while
+$F_0+F_1$ increases.
+
+\subsection{Uniform estimates for the actual normal widths}
+
+Let $w_{nm}=f_{|n-m|}-f_{n+m+1}\ge0$ and write
+\[
+ g_m(y)=\frac{\omega_m Z_m(y)}{(\omega_m Z_m(y))^2+y^2},\qquad
+ G_m=\int_{-E}^\infty\rho_D(y)g_m(y)\dd y,
+ \qquad B_n=1+\frac1{\pi x_n}\sum_m w_{nm}G_m.
+\]
+The exact normal equation is $Z_n(y)=B_n+C_n(y)$, where $C_n$ is the
+integral and sum of $\rho_D d_{nm}g_m$ with prefactor $1/(\pi x_n)$.
+In particular $B_n\ge1$ is independent of outgoing energy, and
+$C_n\ge0$. These formulas also give the two contributions to the
+normal map at an input $Z\ge1$. Since $g_m\le1/(\pi t x_m)$,
+\eqref{eq:uniform-static} and \eqref{eq:uniform-odd-row} give
+\begin{equation}\label{eq:uniform-normal-c}
+ 0\le C_n(y)\le\frac{V}{\sqrt D\,t\sqrt{x_n}},\qquad V=2\sigma/\pi^2.
+\end{equation}
+Nonnegative sums can be integrated by monotone convergence.
+
+For an input $1\le Z\le L_0$ the normal Green function at free width
+$w=\omega_m$ is bounded by
+$\min\{w^{-1},(2|y|)^{-1},L_0w/y^2\}$. Use
+$\rho_D(y)\le D(\sqrt E+\sqrt{y_+})$ and split at $|y|=w,L_0w$.
+The constant-density integral over the real line is bounded by
+$4+\log L_0\le4\sqrt{L_0}$; the integral against $\sqrt{y_+}$ is bounded
+by $[2/3+\sqrt{L_0}-1+2\sqrt{L_0}]\sqrt w\le3\sqrt{L_0w}$.
+With $A_t=1+2\sum_{j\ge1}f_j$ and $B_t=2\sum_{j\ge1}\sqrt j f_j$,
+drop the reflected subtraction for this phonon upper bound and use
+$\sqrt{x_m}\le\sqrt{x_n}+\sqrt{2|n-m|}$. The phonon contribution is
+at most $U_t\sqrt{L_0}/\sqrt{x_n}$, where
+\[
+ U_t=\frac D\pi[4\sqrt E A_t+3\sqrt{\pi t}(A_t+\sqrt2 B_t)].
+\]
+For $t\ge1$, $f_j\le\alpha j^{-2}$ for $j\ge1$, so
+$A_t\le A_{\rm ph}$ and $B_t\le B_{\rm ph}$, where
+\begin{align*}
+ A_{\rm ph}&=13/12,& B_{\rm ph}&=\zeta(3/2)/(2\pi^2),\\
+ c_{\rm ph}&=4A_{\rm ph}/\pi+3\sqrt\pi(A_{\rm ph}+\sqrt2 B_{\rm ph})/\pi,&
+ c_{\rm n}&=4(1+c_{\rm ph}+V)^2,\\
+ K_0&=c_{\rm ph}\sqrt{c_{\rm n}}+V,&
+ g&=4\pi^2/(1+4\pi^2).
+\end{align*}
+Thus $U_t\le c_{\rm ph}D\sqrt t$. For $D,t\ge1$ take
+$L_0=c_{\rm n}D^2t$. The map is between one and
+$1+c_{\rm ph}D\sqrt{tL_0}+V\le(1+c_{\rm ph}+V)D\sqrt{tL_0}=L_0/2$.
+The free iterates stay in this box and so does their limit by
+Theorem~\ref{thm:normal-branch}. Applying the pointwise output bounds
+there gives
+\begin{equation}\label{eq:uniform-normal-z}
+ 1\le Z_n(y)\le1+K_0D^2t/\sqrt{x_n}.
+\end{equation}
+This boxes the same branch, not a solution of an equation with the
+Coulomb contribution removed.
+
+For a constant width $u>0$, the exact scalar integral
+\eqref{eq:normal-scalar} is
+\[
+ J_D(u)=\pi D\sqrt{\frac{\sqrt{E^2+u^2}+E}{2}}.
+\]
+Relative to $J_0(u)=\pi D\sqrt{u/2}$ it is between one and $1+E/u$ by
+\eqref{eq:normal-scalar-relative}. Set $C_n^*=V/(\sqrt D\,t\sqrt{x_n})$.
+If $B_n\le Z_n\le B_n+C_n^*$, the true Green factor divided by the
+one at width $\omega_n B_n$ is at least $(1+C_n^*/B_n)^{-1}$. Indeed,
+when a width increases by a factor $u\ge1$, its numerator increases
+by $u$ and its denominator by at most $u^2$. Keeping the normal diagonal
+and using the scalar lower bound gives
+\[
+ B_n+C_n^*\ge A_nD\sqrt{B_n},\qquad
+ A_n=w_{nn}\sqrt{\pi t/(2x_n)}.
+\]
+For $t\ge1$, $w_{nn}=1-f_{x_n}\ge g$. Define
+\[
+ D_0=\max\{1,(2V\sqrt{2/\pi}/g)^{2/3}\},\qquad c=\pi^2g^2/8.
+\]
+For $D>D_0$ the ratio $C_n^*/(A_nD)$ is at most
+$V\sqrt{2/\pi}D^{-3/2}t^{-3/2}/g<1/2$. Dividing the preceding lower
+bound by $\sqrt{B_n}\ge1$ gives $\sqrt{B_n}\ge A_nD/2$. Hence
+\begin{equation}\label{eq:uniform-width}
+ a_n'=\omega_n B_n\ge W,
+ \qquad \omega_n Z_n(y)\ge\max\{W,\omega_n\},\qquad W=cD^2t^2.
+\end{equation}
+Now use $g_m\le1/W$ and the unweighted odd row bound with
+\eqref{eq:uniform-static} to sharpen \eqref{eq:uniform-normal-c} to
+\begin{equation}\label{eq:uniform-normal-sharp}
+ 0\le C_n(y)\le h_0D^{-5/2}t^{-2},\qquad h_0=\sigma/(\pi c).
+\end{equation}
+
+Introduce the scaled variables and true measures
+\begin{align*}
+ r_n^2&=\frac{2x_n B_n}{\pi D^2t},&\varepsilon&=\frac{2}{\pi D^2t},\\
+ \dd\mu_n(y)&=\frac{\rho_D(y)\dd y}{(\omega_nZ_n(y))^2+y^2},&
+ P_n&=t\int\dd\mu_n,\\
+ l&=g/(2\sqrt2),&R&=\sqrt{2/\pi}(1+\sqrt{K_0}),\\
+ h&=h_0D^{-5/2}t^{-2},&v_1&=16/(\pi^2g^2),\\
+ v_0&=v_1D^{-4}t^{-2},&\eta&=4h+v_0\le zD^{-5/2}t^{-2},\qquad z=4h_0+v_1,\\
+ \mathfrak H&=2\sum_{j\ge1}\frac{\sqrt{1+2j}}{j^2}.&&
+\end{align*}
+Here $P_n$ is a fibre mass times $t$, not a plasma energy; the sum
+$\mathfrak H$ converges by comparison with $j^{-3/2}$. When
+$h,\eta\le1/2$, \eqref{eq:uniform-normal-sharp} and $Z\ge1$ imply
+$C_n/Z_n\le h$, $C_n/B_n\le2h$ and $a_n'\ge W/2$ (indeed
+\eqref{eq:uniform-width} gives $a_n'\ge W$). Thus $E/a_n'\le v_0$
+and $l\le r_n\le R\sqrt{x_n}$, the upper bound following from
+\eqref{eq:uniform-normal-z} and $D^2t\ge1$. The true-to-constant-width
+Green ratio is between $(1+2h)^{-1}$ and $1+2h$, and the
+inverse-denominator ratio is between $(1+2h)^{-2}$ and one. Combining
+with $1\le J_D(a_n')/J_0(a_n')\le1+v_0$ gives relative errors at most
+$\eta$: $v_0\le1$ implies $(1+2h)(1+v_0)-1\le4h+v_0$ and
+$1-(1+2h)^{-2}\le4h$. Since $J_0(a_n')=\pi^2D^2t r_n/2$ and
+$tJ_0(a_n')/a_n'=1/r_n$, we obtain
+\begin{equation}\label{eq:uniform-compare}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m(1+\theta_m),\qquad
+ P_n=(1+\zeta_n)/r_n,
+ \qquad |\theta_m|,|\zeta_m|\le\eta,\qquad 0<P_n\le3/(2l).
+\end{equation}
+The effective normal error at order $\alpha$ requires an exact
+identity, rather than division of the preceding comparison errors by
+$\alpha$. Define $\overline C_m=(\int C_m\dd\mu_m)/(\int\dd\mu_m)$.
+Substitute $G_m=\omega_m(B_m+\overline C_m)P_m/t$ to get
+\begin{equation}\label{eq:uniform-exact-normal}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m^2P_m+\mathsf E_n,
+ \qquad \mathsf E_n=\varepsilon\sum_m w_{nm}x_mP_m\overline C_m\ge0.
+\end{equation}
+For the weighted row, sum through an integer $M\ge2n$.
+In the direct fold set $j=m-n$ so $x_m=x_n+2j$; in the reflected
+fold set $j=n+m+1$ so $x_m=2j-x_n$. By evenness of the direct
+transfer the central sum from $-n$ to $n$ is
+$x_n(1+2\sum_{j=1}^n f_j)$. In the common positive range
+$n+1\le j\le M-n$ the coefficient difference is $2x_n$.
+The $x_n$ leftover reflected terms vanish as $M\to\infty$ for fixed $n$,
+since each is $O(M^{-1})$. Thus
+$\sum_m x_m w_{nm}=x_n(1+2\sum_{j\ge1}f_j)\le3x_n$ for $t\ge1$.
+Using \eqref{eq:uniform-normal-sharp} and $\varepsilon/\alpha=8\pi t/D^2$
+in \eqref{eq:uniform-exact-normal} gives
+\begin{equation}\label{eq:uniform-normal-error}
+ 0\le\mathsf E_n/\alpha\le D_c x_nD^{-9/2}t^{-1}
+ \le D_c x_nD^{-2},\qquad D_c=36\pi h_0/l.
+\end{equation}
+The factor $x_n$ is retained in the finite-section estimate below.
+
+\subsection{The full operator and exclusion on a half-line}
+
+On $\mathcal H_t=\bigoplus_n L^2(\dd\mu_n)$ let $\mathcal A_D$ be the
+full signed operator of \eqref{eq:gap}, with input measure
+$\dd\mu_m$ and kernel $t$ times the bracket. Write
+$\mathcal A_D=\mathcal B_D-\mathcal C_D+\mathcal R_D$, with full phonon
+term $\mathcal B_D$, bare term $\mathcal C_D$ of kernel $2t A$, and
+retarded term $\mathcal R_D$ of kernel $t(R_{|n-m|}+R_{n+m+1})$.
+To bound the bare term, put $a_{\rm r}=1/4$. If $w\ge4a_{\rm r}k_F^2=2/D^2$,
+then $(w^2+y^2)^{-1}\le8/(w^2+a_{\rm r}^2p(y)^4)$: outside $2k_F$,
+$|y|\ge a_{\rm r}p^2$, and inside, $a_{\rm r}p^2\le w$. The majorant
+is radial nonincreasing, and the convolution with the bare kernel
+is maximized at zero by layer cake and the overlap bound for two
+balls. There the exact weight is $2\dd p/(\pi\epsilon_b)$. The integral
+of $(w^2+a_{\rm r}^2 p^4)^{-1}$ is $\pi/(2\sqrt{2a_{\rm r}}w^{3/2})$
+by rescaling and $\tfrac14 B(1/4,3/4)=\pi/(2\sqrt2)$. This gives
+\begin{equation}\label{eq:uniform-bare-row}
+ \sup_k\int_{-E}^{\infty}\frac{\rho_D(y)A(k,p(y))}{w^2+y^2}\dd y
+ \le C_{\rm rad}w^{-3/2},\qquad C_{\rm rad}=8\sqrt2/\epsilon_b.
+\end{equation}
+It also bounds a true denominator inverse with width at least $w$.
+For $t\ge1$, using $w=\omega_m\ge2/D^2$ makes the full bare row
+summable in $m$. Symmetry gives the column bound and hence boundedness
+by Schur. To prove $\mathcal C_D\ge0$, on bounded inputs of finite
+frequency and compact momentum support undo the angular average.
+The form is a positive constant times the convolution form of
+$|\mathbf k-\mathbf p|^{-2}$ on the radial sum of the inputs times their
+respective inverse denominators. The kernel is the integral over
+$u>0$ of $\exp(-u|\mathbf k-\mathbf p|^2)$, each of which has
+nonnegative Fourier transform. Interchange is justified by local
+integrability of $|\mathbf k-\mathbf p|^{-2}$ on the compact support.
+Boundedness and density extend positivity to $\mathcal H_t$.
+No form sign is assumed for $\mathcal R_D$ or the screened sum.
+
+Using \eqref{eq:uniform-static} and \eqref{eq:uniform-width}, the
+Schur row with constant weight in $\mathcal H_t$ is at most
+\[
+ 2t\sigma D^{-1/2}\sum_m\max(W,\pi t x_m)^{-2};
+\]
+the column is the same by symmetry. Equivalently the weight on the
+unweighted energy space is $\sqrt{\rho_D/[(\omega_n Z_n)^2+y^2]}$.
+The sum is at most $W^{-2}+1/(\pi t W)$: bound the initial term by
+$W^{-2}$ and the remaining decreasing sum by the integral with spacing
+$2\pi t$, using $\int_0^\infty\max(W,u)^{-2}\dd u=2/W$. It follows that
+\begin{equation}\label{eq:uniform-retarded}
+ \frac{\|\mathcal R_D\|}{\alpha}
+ \le C_{\rm ret}D^{-5/2},\qquad
+ C_{\rm ret}=\sigma(8\pi^2/c^2+8\pi/c).
+\end{equation}
+Indeed the $W^{-2}$ term after scaling is
+$(8\pi^2\sigma/c^2)D^{-9/2}t^{-1}$ and the other is
+$(8\pi\sigma/c)D^{-5/2}$. This is a norm estimate on all energies
+and frequencies, not on a compression. For example, at $\epsilon_b=1$
+one has $\sigma<3/2$, $g>36/37$, $c>1$ and $C_{\rm ret}<160$ from
+$3<\pi<22/7$ and $\sqrt2<3/2$. At $D=16$ the right side is then less
+than $5/32$ whenever the width floor holds; this bounds a norm, not an
+onset.
+
+Let $J:\ell^2(\N)\to\mathcal H_t$ map $e_n$ to the normalized constant
+$(t/P_n)^{1/2}$ on fibre $n$, zero elsewhere. Define $B_D=J^*\mathcal B_D J$
+and $A_D=J^*\mathcal A_D J$. In particular
+$(B_D)_{nm}=\sqrt{P_nP_m}(f_{|n-m|}+f_{n+m+1})$ and
+$\mathcal B_D=JB_DJ^*$; it is zero on $(J\ell^2)^\perp$.
+For $K_D^{\rm ph}=(B_D-I)/\alpha$ put $u_n=r_n^2\sqrt{P_n}$ and
+$b_{nm}=\sqrt{P_nP_m}\,w_{nm}/\alpha$. The exact normal identity
+\eqref{eq:uniform-exact-normal} gives the convergent row
+$\sum_m b_{nm}u_m/u_n=[1-(\varepsilon x_n+\mathsf E_n)/r_n^2]/\alpha$.
+Expanding the weighted squares and adding twice the reflected fold
+gives, on finite support,
+\begin{align}
+ \langle v,K_D^{\rm ph}v\rangle={}&
+ -\sum_{n<m}b_{nm}u_nu_m|v_n/u_n-v_m/u_m|^2
+ -\sum_n\frac{\varepsilon x_n+\mathsf E_n}{\alpha r_n^2}|v_n|^2
+ +\langle v,\mathcal H_D v\rangle,\label{eq:uniform-graph}\\
+ (\mathcal H_D)_{nm}={}&2\sqrt{P_nP_m}f_{n+m+1}/\alpha.\notag
+\end{align}
+The diagonal $b_{nn}$ cancels. No square summability of $u$ is needed.
+By $P_n\le3/(2l)$ and $\sum_{j\ge1}j^{-2}\le2$, the reflected
+matrix has Schur norm at most $6/l$; its form sign is not needed.
+The upper form bounds extend by density since $K_D^{\rm ph}$ is bounded
+at each $D,t,P$.
+
+For any $a>0$, define the threshold
+\begin{equation}\label{eq:uniform-halfline-threshold}
+ D_a=\max\left\{2D_0,a^{-1/2},(2/(\pi a))^{1/4},
+             (2h_0/a^2)^{2/13},(2z/a^2)^{2/13},(2C_{\rm ret})^{2/5}\right\}.
+\end{equation}
+If $D\ge D_a$ and $t\ge aD^2$, then $t\ge1$, $D>D_0$,
+$\varepsilon\le1$, $\alpha<1/2$, $h,\eta\le1/2$, and
+$C_{\rm ret}D^{-5/2}\le1/2$. In particular $t^{-2}D^{-5/2}\le
+a^{-2}D^{-13/2}$. The first identity in \eqref{eq:uniform-compare},
+with $w_{nn}\le1$ and $x_m\le x_n(1+2|n-m|)$, gives
+\begin{equation}\label{eq:uniform-r-growth}
+ r_n^2\le\varepsilon x_n+\tfrac32 r_n+\tfrac32\alpha R\mathfrak H\sqrt{x_n}.
+\end{equation}
+Use $3r_n/2\le r_n^2/2+9/8$ and bound the last term by
+$\varepsilon x_n/2+9\alpha^2R^2\mathfrak H^2/(8\varepsilon)$.
+Since $\alpha^2/\varepsilon=D^2/(32\pi^3t^3)\le1/(32\pi^3a)$,
+\[
+ r_n^2\le C_0(a)(1+\varepsilon x_n),\qquad
+ C_0(a)=\max\{3,9/4+9R^2\mathfrak H^2/(128\pi^3a)\}.
+\]
+As $x/(1+\varepsilon x)$ increases in $x\ge1$ and
+$\varepsilon/\alpha=8\pi t/D^2$, the free diagonal in
+\eqref{eq:uniform-graph} yields
+\[
+ \sup\sigma(K_D^{\rm ph})\le-\frac{4\pi(t/D^2)}{C_0(a)}+\frac6l.
+\]
+In particular a choice of the two uniform exclusion constants is
+\begin{equation}\label{eq:uniform-ceiling-constants}
+ a_{\rm u}=1/50,\qquad D_{\rm unif}=D_{a_{\rm u}},\qquad
+ B_{\rm unif}=\max\{a_{\rm u},C_0(a_{\rm u})(6/l+2)/(4\pi)\}.
+\end{equation}
+At $D\ge D_{\rm unif}$ and $t\ge B_{\rm unif}D^2$ the phonon
+compression top is at most $1-2\alpha$. Since $1-2\alpha>0$, the
+phonon top after allowing the orthogonal complement is still at most
+$1-2\alpha$. Dropping only $-\mathcal C_D$ and invoking
+\eqref{eq:uniform-retarded} gives
+\begin{equation}\label{eq:uniform-exclusion}
+ \sup\sigma(\mathcal A_D)\le1-2\alpha+C_{\rm ret}D^{-5/2}\alpha<1.
+\end{equation}
+By Theorem~\ref{thm:gap-spaces} this excludes every bounded-gap unit
+eigenfunction, without a restriction on $P/t$.
+
+\subsection{Compact-window estimates and the full spectral top}
+
+Fix $0<a<b<\infty$, $t=sD^2$, $s\in[a,b]$, and $D\ge D_a$. Put
+\[
+ A_0=(4\pi^2 a^2)^{-1},\qquad E_0=2/(\pi a),\qquad Q=z/a^2.
+\]
+Then $\alpha\le A_0D^{-4}$, $\varepsilon\le E_0D^{-4}$ and
+$\eta\le QD^{-4}$. From \eqref{eq:uniform-compare},
+$\sum_m w_{nm}r_m\le2r_n^2$. Subtract $r_n$ in its first identity.
+The diagonal error without $\theta_m$ is $-f_{x_n}r_n$; the other
+terms without $\theta_m$ are bounded by
+$\alpha R\mathfrak H\sqrt{x_n}$, by the weighted transfer row.
+The $\theta_m$ terms cost at most $2\eta r_n^2$. Divide by $r_n\ge l$
+and use the mass identity in \eqref{eq:uniform-compare} to get
+\begin{align}
+ |r_n-1|&\le C x_n D^{-4},& |P_n-1|&\le C' x_n D^{-4},\label{eq:uniform-masses}\\
+ C&=(E_0+A_0R(1+\mathfrak H)+2QR^2)/l,& C'&=(Q+C)/l.\notag
+\end{align}
+
+For individual entries of the signed compression, use
+$W_1=W/2$, with $W_1\ge2/D^2$ if $D^8\ge8/(ca^2)$.
+For a single pair of frequencies the two screened folds together have
+row and column integrals at most $2t C_{\rm rad}W_1^{-3/2}$ by
+\eqref{eq:uniform-bare-row} and $0\le S_j\le A$. Schur on the two
+fibres applied to their normalized constants gives
+\begin{equation}\label{eq:uniform-fibre}
+ |(A_D-B_D)_{nm}|/\alpha\le C_pD^{-3},\qquad
+ K=4C_{\rm rad}(2/c)^{3/2},\qquad C_p=4\sqrt3\,\pi^2 b^2 K/a^2.
+\end{equation}
+The scaled Schur bound itself is
+$8\pi^2C_{\rm rad}(2/c)^{3/2}D^{-3}\le C_pD^{-3}$. This is not a norm
+bound on the screened operator across all frequencies.
+
+For an integer $N\ge1$ let $\Pi_N$ project onto $0,\ldots,N-1$.
+For the finite section take $D^2\ge2N+2$ and $2Cx_N\le D^4$.
+Set
+\begin{align*}
+ W_c&=4C+C',&J_*&=3R^2/(2l),&H_s^*&=8\pi b,\\
+ F_*&=36(1+J_*)+84W_c+16J_*A_0,&
+ C_{\rm add}&=8A_0(H_s^*+5+F_*+D_c),\\
+ C_d&=12F_*+12D_c+30C(H_s^*+5)+4A_0(H_s^*+5)\\
+ &\quad+8A_0+C_p+C_{\rm add},\\
+ C_o&=2C'+3A_0+C_p,&C_f&=9C_d+3C_o.
+\end{align*}
+The slack $C_{\rm add}$ is included to exhibit the bound on the
+reflected factor in the exact diagonal. To estimate the odd normal
+sum off the diagonal, put $M=\lceil D^2\rceil$ and
+$S_n^{\rm off}=\sum_{m\ne n}w_{nm}r_m^2P_m$. Since
+$r_m^2P_m=r_m(1+\zeta_m)$, \eqref{eq:uniform-masses} and
+$\eta\le1/2$ imply $|r_m^2P_m-1|\le[(3/2)C+Q]x_mD^{-4}\le
+W_c x_mD^{-4}$, in particular for $m\le M$. Also $r_m^2P_m\le J_*x_m$
+for every $m$. For $m\ne n$ set
+\[
+ a_{nm}=|n-m|^{-2}-(n+m+1)^{-2}
+       =\frac{x_nx_m}{(n-m)^2(n+m+1)^2}.
+\]
+The identity $f_j/\alpha=(j^2+\alpha)^{-1}$ for $j\ge1$ gives
+$|w_{nm}/\alpha-a_{nm}|\le\alpha[|n-m|^{-4}+(n+m+1)^{-4}]$.
+For $m\ge2n+2$, $a_{nm}x_m\le36x_n/m^2$ by $m-n\ge m/2$,
+$n+m+1\ge m$ and $x_m\le3m$. For $m<2n+2$ we have $x_m\le3x_n$
+and direct row sum at most $4$ after excluding the diagonal. Hence
+$\sum_{m>M}a_{nm}x_m\le36x_n/M$ when $n<N$, and
+$\sum_{m\ne n}a_{nm}x_m\le84x_n$ by the integral test on the far range.
+In the inverse-fourth-power sum use $x_m\le x_n(1+2|n-m|)$ in the
+direct fold and $x_m\le2(n+m+1)$ in the reflected fold to get
+\[
+ \sum_{m\ne n}x_m[|n-m|^{-4}+(n+m+1)^{-4}]
+ \le x_n[2\zeta(4)+6\zeta(3)]\le16x_n.
+\]
+The Lorentzian replacement thus costs at most $16J_*\alpha x_n$,
+the mass replacement up to $M$ costs $84W_c x_nD^{-4}$, and the tail
+costs $36(1+J_*)x_n/M$. Moreover the direct inverse-square row is
+$H_n+\zeta(2)$, whereas the reflected row excluding the diagonal is
+$\zeta(2)-H_n-x_n^{-2}$, with $H_n=\sum_{j=1}^n j^{-2}$.
+It follows that
+\begin{equation}\label{eq:uniform-off-normal}
+ \big|S_n^{\rm off}/\alpha-(2H_n+x_n^{-2})\big|\le F_*x_nD^{-2}
+ \qquad(n<N).
+\end{equation}
+
+With $T_n=\varepsilon x_n+S_n^{\rm off}+\mathsf E_n$ and $f=f_{x_n}$,
+\eqref{eq:uniform-exact-normal} gives $P_n=(1-T_n/r_n^2)/(1-f)$.
+The even phonon diagonal is $(1+f)P_n$, so
+\[
+ \frac{(B_D)_{nn}-1}{\alpha}
+ =\frac{2f/\alpha-(1+f)T_n/(\alpha r_n^2)}{1-f}.
+\]
+For $U=T_n/\alpha$ and $U^0=8\pi s x_n+2H_n+x_n^{-2}$,
+\eqref{eq:uniform-normal-error} and \eqref{eq:uniform-off-normal} give
+$|U-U^0|\le(F_*+D_c)x_nD^{-2}$ and $U^0\le(H_s^*+5)x_n$.
+On the block $|r_n-1|\le1/2$ and $f\le\alpha\le1/2$. The multiplier
+$(1+f)/[(1-f)r_n^2]$ is at most $12$ and differs from one by at most
+$(30Cx_n+4A_0)D^{-4}$, using $|r_n^{-2}-1|\le10|r_n-1|$ and
+$2f/(1-f)\le4f$. The reflected numerator term alone is bounded by
+$fU/[r_n^2(1-f)]\le C_{\rm add}x_nD^{-4}$, already included in the
+multiplier estimate. In fact $2f/[\alpha(1-f)]=2/x_n^2$ exactly.
+Combining the bounds and \eqref{eq:uniform-fibre} gives diagonal
+error at most $C_d x_n^2D^{-2}$ relative to
+$x_n^{-2}-2H_n-8\pi s x_n$. For $n\ne m$, the geometric mean of the
+masses lies between the masses and differs from one by at most
+$C'x_ND^{-4}$. Each scaled Lorentzian differs from its inverse square
+by at most $A_0D^{-4}j^{-4}$, and the sum of the two inverse squares
+is at most $2$. Together with \eqref{eq:uniform-fibre}, the
+scaled off-diagonal error is at most $C_o x_ND^{-3}$. Thus, using
+$x_N\le3N$ and bounding the matrix norm by its dimension times the
+largest entry bound, we have both estimates
+\begin{equation}\label{eq:uniform-section}
+ \left\|\Pi_N[(L_D-I)/\alpha-K_s]\Pi_N\right\|
+ \le C_f N^3 D^{-2},\qquad L_D=A_D\ \text{or}\ B_D.
+\end{equation}
+Here $K_s$ is exactly the operator in \eqref{eq:matrix}; in particular
+the free term in the normal identity supplies $-8\pi sX$.
+
+To bound frequencies $n\ge N$, \eqref{eq:uniform-r-growth} now gives
+$r_n^2\le C_{r0}(1+D^{-4}x_n)$, where
+$C_{r0}=\max\{9/4,2E_0+3A_0R\mathfrak H\}$. Use
+$3r_n/2\le r_n^2/2+9/8$ and $\sqrt{x_n}\le x_n$.
+By \eqref{eq:uniform-graph} and monotonicity of $x/(1+D^{-4}x)$,
+the tail top of $K_D^{\rm ph}$ is at most
+$-8\pi a x_N/[C_{r0}(1+D^{-4}x_N)]+6/l$.
+For $K_s$, the absolute diagonal of $H$ is bounded by $5$ and the
+off-diagonal row by $6$ (two direct inverse-square sums and one
+reflected sum); in particular $\|H\|\le13$. The $K_s$ tail is bounded
+above by $13-8\pi a x_N$. For both operators the head-to-tail block
+has norm at most $M_0=\max\{9/l,6\}$: the even inverse-square
+row bound is $6$, and for $K_D^{\rm ph}$ the mass factor is at most
+$3/(2l)$. Rows and columns of the cross block obey these same bounds.
+Define
+\begin{align*}
+ \kappa&=\min\{2\pi a/C_{r0},4\pi a\},& B_*&=2+H_s^*+C_d+M_0+6/l,\\
+ N_0&=\left\lceil 1+\max\{(B_*+6/l)/\kappa,\,13/(4\pi a),\,
+                                 2B_*/\kappa,\,2/\kappa\}\right\rceil .
+\end{align*}
+If $N\ge N_0$ and $D^4\ge x_N$, both tails have top at most
+$-\kappa x_N$. For the phonon tail use
+$8\pi a/[C_{r0}(1+D^{-4}x_N)]\ge2\kappa$ and $6/l\le\kappa x_N$;
+for the limit tail use $8\pi a-\kappa\ge4\pi a$ and $4\pi a x_N\ge13$.
+The head tops $\beta$ are at least $-B_*$ by the $e_0$ trial, using
+$1-8\pi s$ for $K_s$ and the diagonal error for $K_D^{\rm ph}$.
+A unit vector with head and tail norms $p,q$ has Rayleigh quotient
+at most $\beta+2M_0pq-(\beta+\kappa x_N)q^2$. Since
+$\beta+\kappa x_N\ge\kappa x_N/2$, completing the square with $p\le1$
+bounds the full top by $\beta+4M_0^2/(\kappa N)$; the opposite
+inequality $\sup\sigma\ge\beta$ is the finite trial. For the unbounded
+$K_s$ these comparisons are on $\mathcal D(X)$, which contains the head
+trials and suffices for its variational supremum.
+
+Take $N=\lfloor D^{1/4}\rfloor$. For this window it suffices to take
+$D\ge D_{\rm w}(a,b)$, where
+\[
+ D_{\rm w}(a,b)=\max\left\{D_a,16,(8/(ca^2))^{1/8},(2Q)^{1/4},
+              \sqrt{10\max(1,C,C')},(6C)^{4/15},N_0^4\right\}.
+\]
+In particular $N\ge\max(N_0,D^{1/4}/2)$, $D^2\ge2N+2$, $D^4\ge x_N$,
+and $2Cx_N\le6CD^{1/4}\le D^4$. No additional positivity threshold
+is needed for the full phonon top: $(B_D)_{00}=(1+f_1)P_0>0$.
+For the full signed upper bound use $\mathcal B_D=JB_DJ^*$,
+$\mathcal C_D\ge0$ and \eqref{eq:uniform-retarded}. The rescaled
+phonon top differs upwards from $\mu(s)=\sup\sigma(K_s)$ by at most
+$4M_0^2/(\kappa N)+C_fN^3D^{-2}$ by the phonon tail and
+\eqref{eq:uniform-section}. For the lower bound use the $J$-images
+of the first $N$ frequencies as trials for the full signed operator,
+not as an approximation to its eigenfunctions. Their matrix is
+exactly $A_D$, including both screened folds. The signed section
+bound and the $K_s$ tail give the opposite error, at most
+$C_fN^3D^{-2}+4M_0^2/(\kappa N)$. Since $N^3D^{-2}\le D^{-1/4}$ we
+have proved
+\begin{equation}\label{eq:uniform-top}
+ \left|\frac{\sup\sigma(\mathcal A_D)-1}{\alpha}-\mu(s)\right|
+ \le (C_f+8M_0^2/\kappa)D^{-1/4}+C_{\rm ret}D^{-5/2}
+ \qquad (a\le s\le b,\ 0<P<\infty).
+\end{equation}
+This estimates the top of the full signed operator, not norm
+convergence of that operator.
+
+\subsection{Crossing and the supremum over bounded gaps}
+
+By Lemma~\ref{lem:crossing}, $\mu$ has the unique zero $s_*>0$ and
+$\mu(s_2)\le\mu(s_1)-8\pi(s_2-s_1)$ for $s_2>s_1>0$. Given $\delta>0$,
+choose $\nu=\min(\delta/2,s_*/4)$, $a=s_*/2$ and
+$b=\max(B_{\rm unif},s_*+1)$. It suffices to take $D\ge D_\delta$ for any
+$D_\delta$ at least $D_{\rm unif}$ and $D_{\rm w}(a,b)$ and strictly larger
+than
+\[
+ \left[\frac{C_f+8M_0^2/\kappa+C_{\rm ret}}{8\pi\nu}\right]^4.
+\]
+The slope bound gives $\mu(s_*-\nu)\ge8\pi\nu$ and
+$\mu(s)\le-8\pi\nu$ for $s\in[s_*+\nu,b]$. Thus
+\eqref{eq:uniform-top} puts the full Hilbert top above one at
+$(s_*-\nu)D^2$ and below one throughout $[(s_*+\nu)D^2,bD^2]$.
+The half-line estimate \eqref{eq:uniform-exclusion} excludes all
+unit eigenfunctions at and above $bD^2$. For each such $D$ and each
+finite $P>0$, keep those parameters fixed while varying $t$.
+The full top is continuous by Theorem~\ref{thm:gap-spaces}, so it
+crosses one above $(s_*-\nu)D^2$. Compactness makes the positive
+spectral value one an eigenvalue there, and the Hilbert-to-bounded
+implication gives a nonzero bounded gap. Conversely, wherever the
+full top is below one, the bounded-to-Hilbert implication excludes
+\emph{all} bounded-gap solutions, not just a top-mode crossing.
+By the definition of the onset as a supremum, for every finite $P>0$
+and $D\ge D_\delta$,
+\begin{equation}\label{eq:uniform-onset}
+ s_*-\nu\le\frac{t_{\rm lin}(D,P)}{D^2}\le s_*+\nu,
+ \qquad \left|\frac{t_{\rm lin}(D,P)}{D^2}-s_*\right|<\delta.
+\end{equation}
+The thresholds depend on $\epsilon_b$ and, for the limit, on $\delta$,
+not on $P$ or $P/D^2$. This covers every positive finite sequence
+$P(D)$, including simultaneous $P(D)/D^2\to\infty$ at any rate.
+It says nothing about monotonicity or a $P\to\infty$ onset limit at
+fixed $D$, or about a physical relation tying plasma energy to density.

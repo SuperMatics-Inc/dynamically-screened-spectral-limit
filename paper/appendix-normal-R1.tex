@@ -1,0 +1,218 @@
+\section{The normal branch and the full pairing equation}\label{app:normal}
+
+We first allow fixed finite $H,m,k_F,\epsilon_b,P>0$ and a finite nonempty list of energy-independent positive phonons $(\lambda_j,\Omega_j)$, with $\lambda_j,\Omega_j>0$. In this general normalization set
+\begin{align*}
+ a_{\rm b}&=H/(4m),& E&=Hk_F^2/(2m),\\
+ D&=\sqrt{2m/H}/k_F,& N(0)&=mk_F/(2\pi^2),\\
+ p(y)&=\sqrt{2m(y+E)/H}.&&
+\end{align*}
+Then $y=2a_{\rm b}(p^2-k_F^2)$ and $\rho(y)=D\sqrt{y+E}=p(y)/k_F$. Put $\Lambda=\sum_j\lambda_j$ and use $F_\ell=\sum_j\lambda_j[1+(2\pi t\ell/\Omega_j)^2]^{-1}$ in place of $f_\ell$ in the model equations. As in the model, $x_n=2n+1$, $\omega_n=\pi t x_n$, and $X=\ell^\infty(\N;L^\infty([-E,\infty)))$. We use the exact temperature-independent dispersion $\mathcal E(q)$ specified in the model, for which $\mathcal E(q)\ge P$. The arguments in this appendix only require this inequality, measurability, and the stated angular-average formula. In particular they use neither a lower bound on $P$ uniform in the family nor a physical relation tying $P$ to $D$. All statements about energies hold almost everywhere. The odd normal coefficient is $F_{|n-m|}-F_{n+m+1}+R_{|n-m|}-R_{n+m+1}$: in the interaction $F-A+R$ the same instantaneous $-A$ occurs at both transfers and cancels in the difference. The two screened terms in the even pairing coefficient do not cancel. Since $|n-m|<n+m+1$ and $F_\ell,R_\ell$ are decreasing in $\ell$, the odd normal coefficient is nonnegative.
+
+\subsection{Radial and scalar integrals}
+
+For a radial test function $u$ and any $\mathbf k\in\R^3$ with $|\mathbf k|=k$, the exact angular normalization gives
+\begin{equation}\label{eq:normal-angular}
+ \int_{-E}^{\infty}\rho(y) A(k,p(y))u(p(y))\dd y
+ =\frac{H}{2\pi^2\epsilon_b}\int_{\R^3}\frac{u(|\mathbf p|)}{|\mathbf k-\mathbf p|^2}\dd^3\mathbf p.
+\end{equation}
+Indeed $\rho(y)\dd y=H p^2\dd p/(m k_F)$ and $A=(4\pi N(0)/\epsilon_b)$ times the spherical average of $|\mathbf k-\mathbf p|^{-2}$. At $k=0$ the radial weight on the left is $2H/(\pi\epsilon_b)\dd p$. When $u\ge0$ is radial nonincreasing, the right side is maximal at $k=0$: layer cake reduces the comparison to the intersection volume of two balls, maximized when concentric. Truncation and monotone convergence justify this comparison for unbounded or nonintegrable factors whenever the resulting integral at zero is finite.
+
+Define
+\[
+ c(t)=\max\left\{8,4\left[1+\left(\frac{4a_{\rm b}k_F^2}{\pi t}\right)^2\right]\right\}.
+\]
+For any $w\ge\pi t$, we have $(w^2+y^2)^{-1}\le c(t)(w^2+a_{\rm b}^2p^4)^{-1}$. For $p\ge2k_F$ this follows from $|y|\ge a_{\rm b}p^2$; inside that ball use $a_{\rm b}p^2\le4a_{\rm b}k_F^2$ and $w\ge\pi t$. If $\pi t\ge4a_{\rm b}k_F^2$ then $c(t)=8$. In that window, any true width bounded below pointwise by $w\ge\pi t$ has the one-fold bound
+\begin{equation}\label{eq:normal-bare-row}
+ \sup_k\int_{-E}^\infty\frac{\rho(y) A(k,p(y))}{w^2+y^2}\dd y
+ \le C_{\rm rad}\,w^{-3/2},\qquad C_{\rm rad}=\frac{4\sqrt2 H}{\epsilon_b\sqrt{a_{\rm b}}} .
+\end{equation}
+This follows from \eqref{eq:normal-angular} applied to the radial majorant and $\int_0^\infty(w^2+a_{\rm b}^2p^4)^{-1}\dd p=\pi/(2\sqrt{2a_{\rm b}}\,w^{3/2})$. The same proof gives the bound with $C_{\rm rad}$ multiplied by $c(t)/8$ at arbitrary $t>0$. Since $0\le S_\ell,R_\ell\le A$, the bare estimate applies to either kernel separately. Here the majorant is radial decreasing; the true denominator need not be.
+
+The scalar Green integral at a constant width $w>0$ is
+\begin{equation}\label{eq:normal-scalar}
+ J_D(w)=\int_{-E}^\infty\frac{\rho(y)w}{w^2+y^2}\dd y
+ =\pi D\sqrt{\frac{\sqrt{E^2+w^2}+E}{2}}.
+\end{equation}
+To evaluate it, set $u=\sqrt{y+E}$ and $b=\sqrt{-E-iw}$ with $\Re b>0$. The integral is $2D$ times the imaginary part of the integral of $u^2/(u^2+b^2)$. Subtract its real constant term $1$ first, and use $\int_0^\infty (u^2+b^2)^{-1}\dd u=\pi/(2b)$, by analytic continuation of the positive-real parameter integral to $\Re b>0$. The result is $-\pi D\Im b$. In particular, if $J_0(w)=\pi D\sqrt{w/2}$ (the expression for zero band offset at the same $D$), then
+\begin{equation}\label{eq:normal-scalar-relative}
+ 1\le J_D(w)/J_0(w)=\exp\bigl(\tfrac12\operatorname{arsinh}(E/w)\bigr)\le1+E/w.
+\end{equation}
+For the last inequality, with $z=E/w\ge0$, use $\sqrt{1+z^2}+z\le 1+2z\le(1+z)^2$.
+
+\subsection{Existence and uniqueness on the free-initialized branch}
+
+\begin{theorem}\label{thm:normal-branch}
+For each fixed $t>0$ and the positive-phonon parameters above, exact N1 iteration from $Z^{(0)}=1$ converges in $X$ to the unique fixed point with $Z\ge1$ and finite $X$ norm. For fixed band, phonon and plasma inputs this branch is continuous in $t>0$ in $X$.
+\end{theorem}
+\begin{proof}
+Write $G_w(z,y)=wz/[(wz)^2+y^2]$. For an input $1\le z(y)\le N$, with $N\ge1$,
+\[
+ G_w(z,y)\le\min\{w^{-1},(2|y|)^{-1},Nw/y^2\}.
+\]
+Use $\rho(y)\le D(\sqrt E+\sqrt{y_+})$. Splitting at $w,Nw$ gives an integral against the constant density on the real line of at most $4+\log N\le4\sqrt N$, and an integral against $\sqrt{y_+}$ of at most $(2/3+\sqrt N-1+2\sqrt N)\sqrt w\le3\sqrt{Nw}$. Thus $\int\rho G_w\le D\sqrt N(4\sqrt E+3\sqrt w)$. The Coulomb integral is bounded using $G_w\le\min\{w^{-1},c(t)Nw/(w^2+a_{\rm b}^2p^4)\}$ for $w\ge\pi t$. Applying \eqref{eq:normal-angular} to this radial decreasing majorant and splitting at $p_0=(c(t)N)^{1/4}\sqrt{w/a_{\rm b}}$, the two integrals at zero are at most $p_0/w$ and $p_0/(3w)$, respectively, before multiplying by $2H/(\pi\epsilon_b)$. Hence
+\[
+ \sup_k\int\rho A G_w\dd y\le C_{\rm box}(t)N^{1/4}w^{-1/2},\qquad
+ C_{\rm box}(t)=\frac{8Hc(t)^{1/4}}{3\pi\epsilon_b\sqrt{a_{\rm b}}}.
+\]
+The retarded coefficients satisfy $R_0\le A$ and $R_j\le d_j A$ for $j\ge1$, where $d_j=P^2/(4\pi^2t^2j^2)$; set $d_0=1$. Define the finite quantities
+\begin{align*}
+ A_t&=1+2\sum_{j\ge1}F_j/\Lambda,& B_t&=2\sum_{j\ge1}\sqrt j\,F_j/\Lambda,&
+ C_t&=1+P^2/(12t^2),\\
+ U_t&=\frac{\Lambda D}{\pi}\left[4\sqrt E A_t+3\sqrt{\pi t}(A_t+\sqrt2 B_t)\right],&
+ V_t&=\frac{C_{\rm box}(t)C_t}{\pi\sqrt{\pi t}}.
+\end{align*}
+Here $C_t=1+2\sum_{j\ge1}d_j$. Dropping the nonnegative reflected subtractions for an upper bound and using $\sqrt{x_m}\le\sqrt{x_n}+\sqrt{2|n-m|}$ gives for the normal map $\mathcal T_t$
+\begin{equation}\label{eq:normal-box}
+ 1\le(\mathcal T_t Z)_n(x)\le 1+U_t\sqrt N/\sqrt{x_n}+V_t N^{1/4}/x_n.
+\end{equation}
+The last summand bounds the entire retarded odd normal contribution individually. These estimates prove absolute convergence and measurability of the rows. The box $1\le Z\le N$ is invariant whenever $N\ge4(1+U_t+V_t)^2$: its upper bound in \eqref{eq:normal-box} is at most $(1+U_t+V_t)\sqrt N\le N/2$.
+
+On the box use $d(Z,Y)=\|\log Z-\log Y\|_X$, a complete metric. On the path $Z_s=\exp((1-s)\log Z+s\log Y)$, the derivative of $\log G_w(e^v,y)$ with respect to $v$ is $(y^2-w^2e^{2v})/(y^2+w^2e^{2v})$. It has absolute value at most one. The same majorants as above times $d(Z,Y)$ therefore dominate the derivative under the normal integrals and sums. Positivity of the odd coefficients gives
+\[
+ \left|\frac{\mathrm d}{\mathrm ds}\log (\mathcal T_t Z_s)_n(x)\right|
+ \le\left(1-\frac1{(\mathcal T_t Z_s)_n(x)}\right)d(Z,Y)
+ \le(1-1/N)d(Z,Y).
+\]
+Integration proves contraction. Banach's theorem gives convergence and uniqueness in the box, and equivalence of the log and original norms there gives convergence in $X$. Any bounded fixed point with $Z\ge1$ belongs to a sufficiently large invariant box, proving the asserted uniqueness class. This does not use order preservation of the normal map.
+
+For continuity choose a compact interval of positive $t$ and one box using the suprema of $U_t,V_t$ on it. For fixed input in that box the derivative in $\log t$ of $G_{\pi t x_m}$ is bounded by $G_{\pi t x_m}$, by the same derivative formula. The absolute $\log t$ derivatives of each $F_j$ and $R_j$ are at most $2F_j$ and $2R_j$, respectively, the latter by differentiating its positive Lorentzian under the angular integral. Derivatives of the odd coefficients are thus bounded by the sums of these envelopes at the two transfers. Each reflected envelope is no larger than the direct one, and the prefactor $t/\omega_n$ is constant in $t$. The moment and radial bounds above bound the resulting derivative rows uniformly in $n,x,t$ and in the input box; equivalently one can integrate the pointwise derivative bound in $\log t$ first and use Tonelli on its positive majorants. Thus the maps are continuous uniformly on that box. Since $\log$ is Lipschitz on $[1,N]$, the contraction comparison for two fixed points bounds their log distance by $N$ times the change of the map at a single input. This proves the claimed continuity.
+\end{proof}
+
+\subsection{Uniform normal estimates in the high-temperature window}\label{sec:normal-window}
+
+Now specialize to the family in the model: $H=m=\lambda_{\rm ph}=\Omega=1$, $D\ge1$, $E=D^{-2}$, $k_F=\sqrt2/D$, and fixed $\epsilon_b>0$. Below, $P>0$ can vary arbitrarily with $D$. All uniform estimates in this subsection require $t\ge\max\{1,P\}$, which also ensures $\pi t\ge 4a_{\rm b}k_F^2=2/D^2$. Define
+\begin{align*}
+ g&=\frac{4\pi^2}{1+4\pi^2},& A_0&=\frac{13}{12},& B_0&=\frac{\zeta(3/2)}{2\pi^2},\\
+ k_0&=\frac{3\sqrt\pi}{\pi}(A_0+\sqrt2 B_0),&
+ c_{\rm ph}&=\frac{4A_0}{\pi}+k_0,& C_c&=\frac{16\,8^{1/4}A_0}{3\pi^2\epsilon_b\sqrt\pi},\\
+ c_n&=4(1+c_{\rm ph}+C_c)^2,& q_0&=c_{\rm ph}\sqrt{c_n}+C_cc_n^{1/4},& K_1&=C_cc_n^{1/4}.
+\end{align*}
+Here $c_n$ is a single constant, not a sequence. We have $A_t,C_t\le A_0$ and $B_t\le B_0$ by the $j^{-2}$ transfer bound, and $c(t)=8$. Hence $U_t\le c_{\rm ph}D\sqrt t$ and $V_t\le C_c/\sqrt t$, and the invariant box from \eqref{eq:normal-box} has $N\le c_n D^2t$. Write $Z_n(x)=B_n+C_n(x)$, with $C_n$ the nonnegative retarded Coulomb contribution, and set
+\begin{align*}
+ w_{nm}&=f_{|n-m|}-f_{n+m+1},\\
+ G_m&=\int_{-E}^\infty\rho_D(y)G_{\omega_m}(Z_m(y),y)\dd y,\\
+ B_n&=1+\frac{1}{\pi x_n}\sum_m w_{nm}G_m.
+\end{align*}
+In particular $B_n\ge1$ is independent of outgoing energy. Equation \eqref{eq:normal-box}, with the bound for its Coulomb summand, gives
+\begin{equation}\label{eq:normal-window}
+ 1\le Z_n(x)\le1+q_0D^2t/\sqrt{x_n},\qquad
+ 0\le C_n(x)\le K_1D^{1/2}t^{-1/4}/x_n.
+\end{equation}
+This bounds the contribution itself, and hence the essential spread of $Z_n$ as well.
+
+Let $D_0=\max\{1,(2K_1\sqrt{2/\pi}/g)^2\}$ and $c_w=\pi^2g^2/8$. For $D\ge D_0$, in the same $t$ window,
+\begin{equation}\label{eq:normal-width}
+ \omega_n Z_n(x)\ge \max\{\omega_n,(\pi^2/8)w_{nn}^2 D^2t^2\}\ge c_w D^2t^2.
+\end{equation}
+Indeed, if $B\le z\le B+C$, then $G_w(z,y)\ge (B/(B+C))G_w(B,y)$ by comparing both numerator and denominator. Keep the $m=n$ term in $B_n-1$, use \eqref{eq:normal-scalar}, and put $C=K_1D^{1/2}t^{-1/4}/x_n$. This gives $B_n+C\ge A_n D\sqrt{B_n}$, with $A_n=w_{nn}\sqrt{\pi t/(2x_n)}$. Since $w_{nn}\ge g$,
+\[
+ C/(A_nD)\le (K_1\sqrt{2/\pi}/g)D^{-1/2}t^{-3/4}x_n^{-1/2}\le1/2 .
+\]
+Divide by $\sqrt{B_n}\ge1$ to get $\sqrt{B_n}\ge A_nD/2$; multiply its square by $\omega_n$. This is a lower bound on the true width, not a uniformly growing lower bound on $Z_n$ in $n$.
+
+For the rescaled normal comparison let
+\begin{align*}
+ h_0&=\frac{8K_1}{\pi g^2},& v_1&=\frac{16}{\pi^2g^2},&
+ h&=h_0D^{-3/2}t^{-5/4},& v&=v_1D^{-4}t^{-2},& \eta&=4h+v,\\
+ r_n&=\sqrt{2x_n B_n/(\pi D^2t)},& \varepsilon&=2/(\pi D^2t),&
+ l&=g/(2\sqrt2),& R&=\sqrt{2/\pi}(1+\sqrt{q_0}).
+\end{align*}
+If $h\le1/2$, then $C_n/Z_n\le h$, $C_n/B_n\le2h$, and $a_n=\omega_n B_n\ge c_w D^2t^2/2$. Thus $l\le r_n\le R\sqrt{x_n}$ by \eqref{eq:normal-width} and \eqref{eq:normal-window}. Define $d\mu_n(y)=\rho_D(y)[(\omega_n Z_n(y))^2+y^2]^{-1}\dd y$ and $P_n=t\int d\mu_n$. If $\eta\le1/2$, then
+\begin{equation}\label{eq:normal-compare}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m(1+\theta_m),\qquad
+ P_n=\frac{1+\zeta_n}{r_n},\qquad |\theta_m|,|\zeta_m|\le\eta .
+\end{equation}
+To see this, the Green ratio for $Z_n/B_n\in[1,1+2h]$ is between $(1+2h)^{-1}$ and $1+2h$; the denominator-inverse ratio alone is between $(1+2h)^{-2}$ and $1$. The scalar ratio \eqref{eq:normal-scalar-relative} is between $1$ and $1+v$ because $E/a_n\le v$. Therefore $G_n/J_0(a_n)$ and $P_n/(tJ_0(a_n)/a_n)$ both differ from one by at most $4h+v$: use $(1+2h)(1+v)-1\le4h+v$ and $1-(1+2h)^{-2}\le4h$. Now $J_0(a_n)=(\pi^2D^2t/2)r_n$ and $tJ_0(a_n)/a_n=1/r_n$, giving \eqref{eq:normal-compare}. All ratios compare with the true energy-dependent width.
+
+With $\alpha=(4\pi^2t^2)^{-1}$ and $\mathfrak H=2\sum_{j\ge1}\sqrt{1+2j}/j^2$, this gives
+\begin{equation}\label{eq:normal-r-estimate}
+ |r_n-1|\le \min\left\{1+R\sqrt{x_n},
+ \frac{\varepsilon x_n+\alpha R\sqrt{x_n}(1+\mathfrak H)+2\eta R^2x_n}{l}\right\}.
+\end{equation}
+In fact $\sum_m w_{nm}r_m\le2r_n^2$ from \eqref{eq:normal-compare}. In $r_n^2-r_n$, the diagonal subtraction $-f_{x_n}r_n$ has absolute value at most $\alpha R\sqrt{x_n}$. The off-diagonal sum without $\theta$ is at most $\alpha R\sqrt{x_n}\mathfrak H$ by $x_m\le x_n(1+2|n-m|)$; the sum with $\theta$ in absolute value is at most $2\eta R^2 x_n$. Divide by $r_n\ge l$.
+
+A sharper bound is needed on the actual Coulomb normal contribution at the scale $t=sD^2$. In the preceding window with $\eta\le1/2$, let $W=(c_w/2)D^2t^2$, $W_b=W/2$ and $L_{\rm row}=1+1/\pi^2$. Then
+\begin{equation}\label{eq:normal-sharp-coulomb}
+ 0\le C_n(x)\le\frac{C_{\rm N}}{Dt x_n},\qquad C_{\rm N}=\frac{2 C_{\rm rad} L_{\rm row}}{\pi}\sqrt{4/c_w}.
+\end{equation}
+Indeed $a_m\ge W_b$ and $a_m\ge\omega_m\ge\pi t$; the numerator of the Green factor is at most $2a_m$ and its denominator is at least $a_m^2+y^2$. Its integral against $A$ is bounded by $2 C_{\rm rad}/\sqrt{a_m}$ by \eqref{eq:normal-bare-row}. The direct retarded coefficients $d_{|n-m|}$ sum to at most $1+P^2/(\pi^2t^2)\le L_{\rm row}$, by $\sum_{j\ge1} j^{-2}\le2$; the reflected subtraction is nonnegative and only reduces the contribution. Use the prefactor $1/(\pi x_n)$ to obtain \eqref{eq:normal-sharp-coulomb}. This use of the radial bound is valid since $a_m\ge\omega_m$, even without a further threshold on $W_b$.
+
+For $\overline C_m=(\int C_m\,\dd\mu_m)/(\int\dd\mu_m)$, the exact normal identity retaining the correction is
+\begin{equation}\label{eq:normal-exact}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m^2 P_m+\mathsf E_n,\qquad
+ \mathsf E_n=\frac{2}{\pi D^2t}\sum_m w_{nm}x_m P_m\overline C_m\ge0.
+\end{equation}
+It follows by writing $G_m=\omega_m(B_m+\overline C_m)P_m/t$. Since $P_m\le3/(2l)$ and $\sum_m w_{nm}\le1+4\alpha\le3$ for $\alpha\le1/2$, \eqref{eq:normal-sharp-coulomb} gives $0\le\mathsf E_n/\alpha\le(36\pi C_{\rm N}/l)D^{-3}$. No division of the weaker bound in \eqref{eq:normal-window} by $\alpha$ is used. For $t=sD^2$ with $0<a\le s\le b$ and $P\le aD^2$, these estimates hold uniformly once $D\ge D_0$, $aD^2\ge1$ and $(4h_0 a^{-5/4}+v_1a^{-2})D^{-4}\le1/2$. One also has the free-width bound at every $t>0$,
+\[
+ P_n\le t J_D(\omega_n)/\omega_n,
+\]
+by $Z_n\ge1$. If $P/t>1$, the uniform bound $C_t\le13/12$ used above is no longer available from its formula; for example $P/t=2$ gives $C_t=4/3$. This is a failure of that bound, not a claim that a normal branch ceases to exist or that there is a physical transition.
+
+\subsection{Normal bounds for the all-plasma exclusion}\label{sec:normal-ceiling}
+
+For the normalized one-mode family, let $D\ge1$ and $P>0$ be arbitrary and finite. Suppose
+\[
+ t\ge\max\{1,P,16 C_c^4 c_n D^2\}.
+\]
+Put $s_n=\operatorname{ess\,inf}_x Z_n(x)$. Equation \eqref{eq:normal-window} gives a spread at most $C_cc_n^{1/4}D^{1/2}t^{-1/4}/x_n\le1/2$, hence $Z_n/s_n\le3/2$. Keeping the $n$th phonon diagonal in the true normal map and using $G_{\omega_n}(Z_n,y)\ge(2/3)G_{\omega_n}(s_n,y)$ gives
+\[
+ s_n-1\ge (2/3)g D\sqrt{\pi t/(2x_n)}\sqrt{s_n}.
+\]
+As $s_n-1\le s_n$, the all-$D$ true-width floor is
+\begin{equation}\label{eq:normal-all-D-width}
+ \omega_n Z_n(x)\ge \max\{\pi t x_n,b_0 D^2t^2\},\qquad b_0=2\pi^2g^2/9 .
+\end{equation}
+This derivation needs no $D\ge D_0$ threshold.
+
+Let $I_n=\int d\mu_n$ on the true branch. The numerator $\omega_n Z_n(y)$ in the same positive normal diagonal is at least $\omega_n s_n$. Hence $(1-f_{x_n})tI_n\le (s_n-1)/s_n$. In particular the weaker bounds
+\begin{equation}\label{eq:normal-all-D-diagonal}
+ (1-f_{x_n})tI_n\le1-1/(2s_n),\qquad tI_n\le 3/(2g)
+\end{equation}
+are valid. These estimates and the upper bound \eqref{eq:normal-window}, with $q_0\ge2k_0^2$, are the normal inputs to the strict all-plasma exclusion in Section~\ref{sec:finite-schur}.
+
+\subsection{Compactness, continuity and the gap-space equivalence}\label{sec:normal-hilbert}
+
+\begin{theorem}\label{thm:gap-spaces}
+For each fixed finite positive-phonon model of Theorem~\ref{thm:normal-branch} at $t>0$, the full signed pairing equation has a compact self-adjoint realization on $\mathcal H_t$ defined below. After conjugation to the fixed direct sum of unweighted energy spaces this operator varies continuously in norm with $t$. Its eigenfunctions with eigenvalue one are exactly the nonzero bounded solutions of the original equation, with equality understood almost everywhere.
+\end{theorem}
+\begin{proof}
+For this subsection return to any fixed finite positive parameters and positive phonon list of Theorem~\ref{thm:normal-branch}. For each $t>0$ use
+\[
+ d_n(y)=[(\omega_n Z_n(y))^2+y^2]^{-1},\qquad
+ d\mu_n=\rho(y)d_n(y)\dd y,\qquad \mathcal H_t=\bigoplus_{n\ge0}L^2(\dd\mu_n).
+\]
+Let $\mathcal L_t$ be the operator whose signed kernel with respect to this measure is $t[F_{|n-m|}+F_{n+m+1}-S_{|n-m|}-S_{n+m+1}]$, evaluated at the two momenta. It is symmetric. In the following estimates a finite constant may depend on the fixed inputs and a compact positive temperature interval, and can vary from line to line. From $Z\ge1$ and \eqref{eq:normal-scalar}, the fibre masses $M_n=\int d\mu_n$ satisfy $M_n\le C(n+1)^{-1/2}$. Also
+\begin{equation}\label{eq:normal-frequency-mass}
+ \sum_n d_n(y(p))\le C/(1+p^2).
+\end{equation}
+For bounded $p$ use $\sum_n\omega_n^{-2}<\infty$. For $p\ge\max(2k_F,1)$, use $|y(p)|\ge a_{\rm b}p^2$ and compare the decreasing terms $[(\pi t(n+1))^2+y(p)^2]^{-1}$ to the integral of this denominator inverse over frequency from zero to infinity. That integral is $1/(2t|y(p)|)$.
+
+The Coulomb kernel is Hilbert-Schmidt. In radial coordinates, \eqref{eq:normal-frequency-mass} and the exact $A$ bound its squared Hilbert-Schmidt norm by a constant times
+\begin{equation}\label{eq:normal-hs}
+ \int_0^\infty\!\int_0^\infty
+ \frac{\min(k^2,1)\min(p^2,1)}{k^2p^2}
+ \log^2\!\frac{k+p}{|k-p|}\dd k\dd p .
+\end{equation}
+By symmetry assume $k\le p$ and write $k=up$. For $p\le2$ the prefactor is at most one; the resulting factor $p\dd p$ and the logarithmic square in $u$ on $(0,1)$ are integrable. For $p>2$, $k\le1$, use $\log((1+u)/(1-u))\le C u$ for $u\le1/2$ to obtain a bound $Ck^2/p^4$. For $p>2$, $k\ge1$, the substitution gives $p^{-3}\dd p$ times the integrable $u^{-2}\log^2((1+u)/(1-u))\dd u$. This proves finiteness. The phonon part factors through the isometric embedding of $\ell^2(\N)$ given by the normalized constants $M_n^{-1/2}$ in the fibres, and its adjoint. Its frequency matrix is $t\sqrt{M_n M_m}(F_{|n-m|}+F_{n+m+1})$. The unweighted fold matrix is bounded by the symmetric row-sum test since $F_j=O((1+j)^{-2})$. Multiplying this matrix on both sides by the compact diagonal $\operatorname{diag}(\sqrt{M_n})$ gives compactness. Thus $\mathcal L_t$ extends as a compact self-adjoint operator on $\mathcal H_t$. Its integral formula is defined almost everywhere for a Hilbert input by Cauchy-Schwarz in the square-integrable Coulomb rows, and by the summable phonon rows and the fibre masses for the phonon part. It also acts by the same formula on $X$: the phonon mass row is uniformly bounded by $\sup M_n$ times a summable transfer row, and the bare bound \eqref{eq:normal-bare-row}, with the small-$t$ modification if needed and $w=\omega_n$, gives a summable Coulomb mass bound.
+
+Conjugate by multiplication by $\sqrt{\rho d_n}$ onto the fixed direct sum of $L^2(\dd y)$ spaces. The conjugated Coulomb operators vary continuously in Hilbert-Schmidt norm. Indeed the normal branch is continuous by Theorem~\ref{thm:normal-branch}, and the transfer kernels converge almost everywhere by dominated convergence for the angular integral away from the logarithmic diagonal. The square of the conjugated kernel is dominated, uniformly locally in $t$, by a constant times $A^2$ times the free-width densities at the smallest $t$ in the compact interval. Their integral over energies and indices is finite by \eqref{eq:normal-hs}; this gives the norm continuity by dominated convergence. For the phonon part, discarding the rows or columns with $n\ge N$ costs at most a constant times $\sup_{n\ge N}\sqrt{M_n}$ in norm, by the two diagonal factors and the uniform row-sum bound. For each finite section the coefficients and the normalized fibre vectors $\sqrt{\rho d_n}/\sqrt{M_n}$ are continuous (the latter in $L^2$ by free-width domination). The finite-section limit is locally uniform. This proves operator-norm continuity on the fixed Hilbert space, so $t\mapsto\sup\sigma(\mathcal L_t)$ is continuous by the variational principle.
+
+We next verify both directions of the unit-eigenfunction correspondence, using $p$ as radial coordinate. For $\phi\in\mathcal H_t$, extend its radial components to $\R^3$ and set $q(\mathbf p)=\sum_n d_n(y(p))|\phi_n(p)|$. Cauchy-Schwarz in $n$ bounds $q^2$ by $(\sum d_n)(\sum d_n|\phi_n|^2)$. Thus $q\in L^2(\R^3)$ by \eqref{eq:normal-frequency-mass} and $\rho(y)\dd y$ proportional to $p^2\dd p$. Each Coulomb fold is bounded pointwise by a constant times $V=|\cdot|^{-2}*q$ by \eqref{eq:normal-angular}; the Hardy-Littlewood-Sobolev inequality in dimension three gives $V\in L^6(\R^3)$. The phonon output is uniformly bounded by Cauchy-Schwarz, since
+\[
+ \sup_n\sum_m(F_{|n-m|}+F_{n+m+1})^2 M_m<\infty.
+\]
+For a unit eigenfunction these two bounds give $|\phi_n(p)|\le C(1+V(p))$ for almost every $p$ simultaneously for all $n$. Consequently $q(p)\le C(1+V(p))/(1+p^2)$. The potential of $(1+p^2)^{-1}$ is bounded uniformly by its finite value at zero using the radial comparison in \eqref{eq:normal-angular}. The potential of $V(p)/(1+p^2)$ is uniformly bounded by H\"older with exponents $6,6/5$: the integral of $(1+p^2)^{-6/5}|\mathbf p-\mathbf k|^{-12/5}$ is maximal at zero by the same layer-cake argument, and is finite there, with radial integrand of order $p^{2-12/5}$ at zero and $p^{2-24/5}$ at infinity. Substituting these improved potential bounds in the equation proves $\phi\in X$.
+
+Conversely suppose a bounded $\phi\in X$ solves the exact equation, with $M=\|\phi\|_X$. By \eqref{eq:normal-frequency-mass}, each Coulomb fold is bounded by $CM$ times
+\[
+ \int_{\R^3}\frac{\dd^3\mathbf p}{(1+p^2)|\mathbf p-\mathbf k|^2}\le\frac{C}{1+k}.
+\]
+For $k\le1$ the integral is bounded uniformly by radial comparison. For $k\ge1$, over $p\le k/2$ use $|\mathbf p-\mathbf k|\ge k/2$ and integrate the density to get $O(k^{-1})$. On $|\mathbf p-\mathbf k|\le k/2$ use $p\ge k/2$ and integrate the singularity to get $O(k^{-1})$. In the remaining region $p\le2k$ both distances are at least $k/2$ and the volume is $O(k^3)$; for $p>2k$ the integrand is at most $4p^{-4}$. These also give $O(k^{-1})$. For the phonon output the bound is $CM\sum_m(F_{|n-m|}+F_{n+m+1})M_m\le CM(n+1)^{-1/2}$. Indeed the reflected fold is no larger than the direct fold, the summable direct row on $|m-n|\le n/2$ is multiplied by $M_m\le C(n+1)^{-1/2}$, and on its complement the transfer tail is $O((n+1)^{-1})$ times $\sup M_m$. Thus the equation implies
+\[
+ |\phi_n(p)|\le CM\bigl[(n+1)^{-1/2}+(1+p)^{-1}\bigr].
+\]
+The first term, squared and integrated against all $d\mu_n$, is finite by $\sum M_n/(n+1)<\infty$. The second is integrable in the same squared norm by \eqref{eq:normal-frequency-mass} and $\int_0^\infty p^2/[(1+p^2)(1+p)^2]\dd p<\infty$. Hence $\phi\in\mathcal H_t$. The absolute row bounds and the Hilbert integral construction identify the two equations almost everywhere, so the same nonzero eigenfunctions are obtained in both directions. Merely being bounded, without the equation, need not imply membership in $\mathcal H_t$.
+
+\end{proof}
+
+In the normalized family, for every fixed $D,P$, the strict all-plasma bound of Section~\ref{sec:finite-schur} gives $\sup\sigma(\mathcal L_t)<1$ above its explicit ceiling. Indeed, a bound $Bh\le rh$ with $r<1$ for the absolute kernel $B$ and positive Schur weight $h$ also gives $\|\mathcal L_t\|\le r$: weighted Cauchy-Schwarz gives $|\mathcal L_t u|^2\le (Bh)B(|u|^2/h)$, and symmetry yields the same weight bound after integration. This argument does not require $h\in\mathcal H_t$. If the top is above one at some $t_1$, continuity yields $t_2>t_1$ at which it equals one. Compactness makes this positive spectral value an eigenvalue, and Theorem~\ref{thm:gap-spaces} gives a nonzero bounded solution. At any $t$ where the Hilbert top is below one, that same equivalence excludes all nonzero bounded solutions, not just a top-mode solution. This argument is pointwise in the finite model inputs and needs no monotonicity of the top in temperature.

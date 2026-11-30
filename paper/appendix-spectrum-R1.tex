@@ -1,0 +1,583 @@
+\section{Normal comparison and the signed spectral limit}
+\label{app:spectrum}
+
+We use the one-mode family in Section~\ref{sec:model}. All energy
+variables, including $t$, $P$ and the widths, are in its units
+($H=m=\Omega=1$). The comparison is for the bounded normal branch
+obtained by iteration from one, not for prescribed widths. In this
+appendix $x_n=2n+1$ is always a frequency index factor, $y$ is the
+outgoing or integrated energy as indicated, and $p(y)=\sqrt{2(y+E)}$.
+No physical jellium relation between a varying $P$ and $D$ is required:
+$P$ is the positive input of the stated screening model. In particular,
+we use $\mathcal E(q)\ge P$, including for the zero transfer. All pointwise
+energy statements are understood almost everywhere.
+
+\subsection{Uniform normal comparison}
+
+For the radial estimates put $a_{\rm r}=1/4$ and
+$N(0)=k_F/(2\pi^2)$. Then $y=(p^2-k_F^2)/2$,
+$\rho_D(y)\dd y=(D/\sqrt 2)p^2\dd p$, and the normalization at
+zero outgoing momentum is
+$\rho_D(y)A(0,p(y))\dd y=2\dd p/(\pi\epsilon_b)$.
+For every $w\ge4a_{\rm r}k_F^2$,
+\begin{equation}\label{eq:sp-radial}
+ \sup_{k\ge0}\int_{-E}^\infty
+ \frac{\rho_D(y) A(k,p(y))}{w^2+y^2}\dd y
+ \le C_{\rm rad}w^{-3/2},\qquad C_{\rm rad}=\frac{8\sqrt2}{\epsilon_b}.
+\end{equation}
+Indeed $|y|\ge a_{\rm r}p^2$ for $p\ge2k_F$, and
+$a_{\rm r}p^2\le w$ for $p\le2k_F$. Thus the denominator inverse is
+at most $8/(w^2+a_{\rm r}^2p^4)$ everywhere. This is a radial
+nonincreasing majorant, and its convolution in three dimensions with
+$|\cdot|^{-2}$ is largest at zero. To see this, express the two
+nonnegative factors by layer cake; each overlap of two balls is at
+most the concentric overlap. Using the angular normalization at zero,
+the resulting integral is $16/(\pi\epsilon_b)$ times
+$\int_0^\infty (w^2+a_{\rm r}^2p^4)^{-1}\dd p
+=\pi/(2\sqrt{2a_{\rm r}}w^{3/2})$. The same bound holds if the true
+width in the input denominator is any measurable function bounded
+below by $w$. No monotonicity of the true denominator is used.
+
+Let $w_{nm}=f_{|n-m|}-f_{n+m+1}\ge0$ and
+$\alpha=(4\pi^2t^2)^{-1}$. Define
+\[
+ c_0=1,\qquad c_j=\frac{P^2}{4\pi^2t^2j^2}\quad(j\ge1).
+\]
+The exact transfer gives $0\le R_j\le c_j A$ and $0\le S_j\le A$.
+The bare term cancels in the odd normal fold, while
+$R_{|n-m|}-R_{n+m+1}\ge0$ because $R_j$ decreases in $j$. In particular,
+for the true Green factor and its integral
+\[
+ g_m(y)=\frac{\omega_m Z_m(y)}{(\omega_m Z_m(y))^2+y^2},
+ \qquad G_m=\int_{-E}^\infty\rho_D(y) g_m(y)\dd y,
+\]
+the decomposition is exactly
+\begin{equation}\label{eq:sp-cnormal}
+\begin{aligned}
+ Z_n(y)&=B_n+C_n(y),&
+ B_n&=1+\frac{1}{\pi x_n}\sum_m w_{nm}G_m,\\
+ C_n(y)&=\frac1{\pi x_n}\sum_m\int_{-E}^\infty\\
+ &\quad \rho_D(v)[R_{|n-m|}-R_{n+m+1}](p(y),p(v))g_m(v)\dd v\ge0.
+\end{aligned}
+\end{equation}
+There is no independent energy shift in this comparison.
+
+Hereafter in the normal estimates take $D\ge1$ and $t\ge\max(1,P)$.
+Then $4a_{\rm r}k_F^2=2/D^2\le\pi t$. To obtain constants uniform
+in this window, let $1\le z(y)\le L_0$ be an input to the normal map
+and write $g_z(y)=wz(y)/[(wz(y))^2+y^2]$ with $w=\omega_m$.
+It obeys $g_z\le\min(w^{-1},(2|y|)^{-1},L_0 w/y^2)$.
+Using $\rho_D(y)\le D(\sqrt E+\sqrt{y_+})$ and splitting at
+$|y|=w,L_0w$ gives
+\[
+ \int_{-E}^\infty \rho_D(y)g_z(y)\dd y
+ \le D\sqrt{L_0}[4\sqrt E+3\sqrt w].
+\]
+For the constant-density part the three integrals total at most
+$4+\log L_0\le4\sqrt{L_0}$; for the $\sqrt{y_+}$ part their sum
+is at most $[2/3+\sqrt{L_0}-1+2\sqrt{L_0}]\sqrt w$.
+For the Coulomb part, a radially nonincreasing majorant is
+$\min(w^{-1},8L_0 w/(w^2+a_{\rm r}^2p^4))$ by the same denominator
+comparison as in \eqref{eq:sp-radial}. After rearranging to $k=0$,
+split the $p$ integral at $p_0=(8L_0)^{1/4}\sqrt{w/a_{\rm r}}$.
+The two pieces are at most $p_0/w$ and $p_0/(3w)$ before multiplication
+by the zero-momentum factor $2/(\pi\epsilon_b)$. These majorants
+also justify the sums in the following bounds.
+
+Define the convergent frequency sums and box coefficients by
+\begin{gather*}
+ A_t=1+2\sum_{j\ge1}f_j,\qquad
+ B_t=2\sum_{j\ge1}\sqrt j\,f_j,\qquad C_t=1+\frac{P^2}{12t^2},\\
+ U_t=\frac D\pi[4\sqrt E A_t+3\sqrt{\pi t}(A_t+\sqrt2 B_t)],
+ \qquad V_t=\frac{16\,8^{1/4} C_t}{3\pi^2\epsilon_b\sqrt{\pi t}}.
+\end{gather*}
+Here $C_t=1+2\sum_{j\ge1}c_j$ since $\zeta(2)=\pi^2/6$.
+Summing the two integral bounds against the direct-transfer majorants
+$f_{|n-m|}$ and $c_{|n-m|}$, and using
+$\sqrt{x_m}\le\sqrt{x_n}+\sqrt{2|n-m|}$ in the phonon sum, bounds
+an output by $1+U_t\sqrt{L_0}/\sqrt{x_n}+V_t L_0^{1/4}/x_n$.
+In particular $L_0=4(1+U_t+V_t)^2$ is an invariant box size:
+$1+(U_t+V_t)\sqrt{L_0}\le L_0$. The free-initialized limit stays in
+this box, and the bound on its actual $C_n$ alone is $V_tL_0^{1/4}/x_n$.
+
+With no assumption of an upper bound on $P$ itself, the fixed constants
+are
+\begin{align*}
+ A_0&=13/12,& B_0^{\rm box}&=\zeta(3/2)/(2\pi^2),\\
+ k_0&=3\sqrt\pi\,(A_0+\sqrt2 B_0^{\rm box})/\pi,&
+ c_{\rm ph}&=4A_0/\pi+k_0,\\
+ C_{\rm box}&=\frac{16\,8^{1/4}A_0}{3\pi^2\epsilon_b\sqrt\pi},&
+ c_{\rm box}&=4(1+c_{\rm ph}+C_{\rm box})^2,\\
+ K_1&=C_{\rm box}c_{\rm box}^{1/4},&
+ K_0&=c_{\rm ph}\sqrt{c_{\rm box}}+K_1 .
+\end{align*}
+In fact $f_j\le\alpha j^{-2}$ for $j\ge1$, so
+$A_t,C_t\le A_0$ and $B_t\le B_0^{\rm box}$. As $D\sqrt E=1$,
+$U_t\le c_{\rm ph}D\sqrt t$, $V_t\le C_{\rm box}/\sqrt t$ and
+$L_0\le c_{\rm box}D^2t$. Thus, retaining the free term,
+\begin{equation}\label{eq:sp-normnormal}
+ 1\le Z_n(y)\le1+K_0 D^2t/\sqrt{x_n},\qquad
+ 0\le C_n(y)\le C_n^*=K_1\sqrt D\,t^{-1/4}/x_n .
+\end{equation}
+
+For $a'>0$ the exact scalar full-band integral is
+\begin{equation}\label{eq:sp-scalar}
+ J_D(a')=\int_{-E}^\infty \frac{\rho_D(y)a'}{(a')^2+y^2}\dd y
+ =\pi D\sqrt{\frac{\sqrt{E^2+(a')^2}+E}{2}}.
+\end{equation}
+For the evaluation set $z=\sqrt{y+E}$ and
+$u_\pm=\sqrt{-E\pm i a'}$ with positive real part. Partial fractions
+express the integral as $D/i$ times the integral of
+$z^2/(z^2+u_-^2)-z^2/(z^2+u_+^2)$ on $[0,\infty)$. The constant
+terms cancel and $\int_0^\infty (z^2+u^2)^{-1}\dd z=\pi/(2u)$
+for $\Re u>0$ (by analytic continuation from positive $u$).
+This gives $\pi D\operatorname{Im} u_+$, the displayed positive root.
+At $E=0$ the right side is $J_{D,0}(a')=\pi D\sqrt{a'/2}$; their
+ratio is between $1$ and $1+E/a'$, by
+$\sqrt{1+q^2}\le1+q$ and $\sqrt{1+2q}\le1+q$ for $q\ge0$.
+
+If $B\le z(y)\le B+C$, then the ratio of the Green factor with
+width $\omega z(y)$ to the one with width $\omega B$ is
+between $(1+C/B)^{-1}$ and $1+C/B$. This follows by writing the
+ratio as $u[(\omega B)^2+y^2]/[u^2(\omega B)^2+y^2]$ with
+$u=z/B\ge1$. Keeping the $m=n$ term of $B_n$ and applying the
+lower inequality and \eqref{eq:sp-scalar} gives
+\[
+ B_n+C_n^*\ge L_n D\sqrt{B_n},\qquad
+ L_n=w_{nn}\sqrt{\frac{\pi t}{2x_n}}.
+\]
+Put $g=4\pi^2/(1+4\pi^2)$ and
+$D_0=\max\{1,(2K_1\sqrt{2/\pi}/g)^2\}$. Since $w_{nn}\ge g$ and
+$C_n^*/(L_nD)\le K_1\sqrt{2/\pi}D^{-1/2}t^{-3/4}/(g\sqrt{x_n})$,
+for $D\ge D_0$ one has $C_n^*\le L_nD/2$. Division by $\sqrt{B_n}$,
+which is at least one, then gives $\sqrt{B_n}\ge L_nD/2$. In particular
+\begin{equation}\label{eq:sp-width}
+ \omega_n Z_n(y)\ge (\pi^2/8) w_{nn}^2D^2t^2\ge c_{\rm w}D^2t^2,
+ \qquad c_{\rm w}=\pi^2g^2/8.
+\end{equation}
+This floor did not require the separate high-temperature small-spread
+threshold of the all-plasma ceiling.
+
+\subsection{Scalar estimates at the quadratic scale}
+
+Put $a_n'=\omega_n B_n$ and define
+\begin{gather*}
+ r_n^2=\frac{2x_n B_n}{\pi D^2t},\qquad
+ \varepsilon=\frac{2}{\pi D^2t},\\
+ P_n=t\int_{-E}^\infty \dd\mu_n,\qquad
+ \dd\mu_n(y)=\frac{\rho_D(y)\dd y}{(\omega_n Z_n(y))^2+y^2},\\
+ h_0=\frac{8K_1}{\pi g^2},\qquad h=h_0D^{-3/2}t^{-5/4},\qquad
+ v_1=\frac{16}{\pi^2g^2},\qquad \eta=4h+v_1D^{-4}t^{-2}.
+\end{gather*}
+Here $P_n$ is a fibre mass times $t$, not the plasma parameter $P$.
+By \eqref{eq:sp-normnormal} through \eqref{eq:sp-width}, $C_n/Z_n\le h$.
+If $\eta\le1/2$, then $B_n\ge Z_n/2$, $C_n/B_n\le2h$ and
+$E/a_n'\le v_1D^{-4}t^{-2}$. For the Green comparison multiply the
+factor between $(1+2h)^{-1}$ and $1+2h$ by the scalar correction from
+\eqref{eq:sp-scalar}; since $E/a_n'\le1$, its relative error is
+bounded by $4h+E/a_n'$. For the denominator alone, without a Green
+numerator, the pointwise factor is between $(1+2h)^{-2}\ge1-4h$
+and $1$, giving the same error bound. Using
+$J_{D,0}(a_n')=\pi^2D^2t r_n/2$ and
+$tJ_{D,0}(a_n')/a_n'=r_n^{-1}$ yields
+\begin{equation}\label{eq:sp-rtheta}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm}r_m(1+\theta_m),\qquad
+ P_n=\frac{1+\zeta_n}{r_n},\qquad |\theta_m|,|\zeta_m|\le\eta.
+\end{equation}
+In this formula $\zeta_n$ denotes a relative error, not the zeta
+function. From the bounds on $B_n$ we have
+\[
+ l\le r_n\le R\sqrt{x_n},\quad l=\frac g{2\sqrt2},\quad
+ R=\sqrt{2/\pi}(1+\sqrt{K_0}),\qquad
+ H_* =2\sum_{j\ge1}\frac{\sqrt{1+2j}}{j^2}<\infty .
+\]
+Indeed $a_n'\ge(c_{\rm w}/2)D^2t^2$ gives the lower bound; the upper
+bound follows from \eqref{eq:sp-normnormal}, $D^2t\ge1$ and $x_n\ge1$.
+To bound $r_n-1$, subtract $r_n$ from \eqref{eq:sp-rtheta}, then
+use $\sum_m w_{nm}r_m\le2r_n^2$, $1-w_{nn}=f_{x_n}\le\alpha$,
+and $\sqrt{x_m}\le\sqrt{x_n}\sqrt{1+2|n-m|}$ in the off-diagonal
+sum. Dividing by $r_n\ge l$ gives
+\begin{equation}\label{eq:sp-rclose}
+ |r_n-1|\le
+ \bigl[\varepsilon x_n+\alpha R\sqrt{x_n}(1+H_*)+2\eta R^2x_n\bigr]/l.
+\end{equation}
+The free term cannot be neglected at fixed $s=t/D^2$: exactly
+$\varepsilon/\alpha=8\pi s$.
+
+Fix $0<a\le b<\infty$ and henceforth take $t=sD^2$, $s\in[a,b]$,
+$0<P\le t$. A sufficient condition for the window to hold at all
+$s\in[a,b]$ for a single plasma input is $P\le aD^2$. Write
+\begin{gather*}
+ A_*=(4\pi^2a^2)^{-1},\qquad E_*=2/(\pi a),\qquad
+ Q_*=4h_0a^{-5/4}+v_1a^{-2},\\
+ U_n=[E_*x_n+A_*R\sqrt{x_n}(1+H_*)+2Q_*R^2x_n]/l,\qquad
+ V_n=(Q_*+U_n)/l .
+\end{gather*}
+For $D\ge\max\{1,D_0,a^{-1/2},(2Q_*)^{1/4}\}$,
+$\alpha\le A_*D^{-4}$, $\varepsilon\le E_*D^{-4}$ and
+$\eta\le Q_*D^{-4}\le1/2$ (the finite-$E$ term actually has order
+$D^{-8}$). Equations \eqref{eq:sp-rtheta} and \eqref{eq:sp-rclose} imply
+\begin{equation}\label{eq:sp-fixedbounds}
+ |r_n-1|\le U_nD^{-4},\qquad |P_n-1|\le V_nD^{-4},\qquad
+ 0<P_n\le3/(2l).
+\end{equation}
+
+The order-$\alpha$ diagonal needs a sharper estimate than the box
+bound for $C_n$. Set $W=(c_{\rm w}/2)D^2t^2$, $W_b=W/2$ and
+$L_a=1+1/\pi^2$. The actual widths exceed $W$, and $a_m'\ge W_b$.
+When $D^8\ge8/(c_{\rm w}a^2)$, $W_b\ge4a_{\rm r}k_F^2$. Since
+$\omega_m Z_m\le2a_m'$ and $\omega_m Z_m\ge a_m'$,
+$g_m(y)\le2a_m'/[(a_m')^2+y^2]$. The radial bound gives
+$\int\rho_D A g_m\dd y\le2 C_{\rm rad}/\sqrt{a_m'}$.
+Moreover $\sum_m c_{|n-m|}\le1+P^2/(\pi^2t^2)\le L_a$ by
+$\sum_{j\ge1}j^{-2}\le2$. Bounding the positive odd difference by
+its direct term in \eqref{eq:sp-cnormal} now gives
+\[
+ 0\le C_n(y)\le\frac{C_*}{Dt x_n},\qquad
+ C_*=\frac{2C_{\rm rad}L_a}{\pi}\sqrt{4/c_{\rm w}}.
+\]
+Let $\overline C_m=(\int C_m\dd\mu_m)/(\int\dd\mu_m)$. Since
+$G_m=\omega_m(P_m/t)(B_m+\overline C_m)$, the same normal equation,
+with the Green numerator kept exactly, reads
+\begin{equation}\label{eq:sp-exactnormal}
+ r_n^2=\varepsilon x_n+\sum_m w_{nm} r_m^2P_m+\mathcal E_n,
+ \qquad \mathcal E_n=\varepsilon\sum_m w_{nm}x_m P_m\overline C_m\ge0.
+\end{equation}
+Using \eqref{eq:sp-fixedbounds}, $\sum_m w_{nm}\le1+4\alpha$ and
+$\alpha\le1/2$,
+\begin{equation}\label{eq:sp-enbound}
+ 0\le\mathcal E_n/\alpha\le D_cD^{-3},\qquad D_c=36\pi C_*/l.
+\end{equation}
+Indeed $\varepsilon C_* /(\alpha Dt)=8\pi C_*D^{-3}$ and the
+remaining mass and row factors are bounded by $3/(2l)$ and $3$.
+This proves the vanishing normal Coulomb contribution at order
+$\alpha$ uniformly in $n$, without replacing the N1 branch.
+
+\subsection{The exact Hilbert operator and finite blocks}
+
+On $\mathcal H_t=\bigoplus_{n\ge0}L^2(\dd\mu_n)$ let
+$\mathcal A_D(s)$ have the symmetric kernel of \eqref{eq:gap}, with
+input measure $\dd\mu_m$; thus its kernel is $t$ times the bracket
+in that equation. This notation is reserved for the full operator.
+For each fixed $D,t,P$, the Coulomb kernels are Hilbert-Schmidt,
+and the phonon part is compact, as follows. With
+$d_n(y)=[(\omega_n Z_n(y))^2+y^2]^{-1}$, $Z\ge1$ implies
+$\sum_n d_n(y)\le 2/(\pi t)^2$. At $y\ne0$, comparison with an
+integral in $n$ also gives
+$\sum_n d_n(y)\le |y|^{-2}+1/(4t|y|)$. Hence
+$\sum_n d_n(y(p))\le C_{D,t}/(1+p^2)$, for example with
+$C_{D,t}=\max\{2(1+\max(1,2k_F)^2)/(\pi t)^2,32+2/t\}$, using
+$|y|\ge p^2/4$ for $p\ge2k_F$. This makes the momentum density of
+$\sum_n\dd\mu_n$ bounded by a fixed multiple of $\min(p^2,1)\dd p$.
+The angular formula for $A(k,p)$ then bounds the squared
+Hilbert-Schmidt integrals, up to fixed multipliers, by
+\[
+ \int_0^\infty\!\int_0^\infty
+ \frac{\min(k^2,1)\min(p^2,1)}{k^2p^2}
+ \log^2\!\frac{k+p}{|k-p|}\,\dd k\,\dd p.
+\]
+For $k\le p\le2$ substitute $k=up$ and use the square-integrable
+logarithm on $0<u<1$. For $k\le1$, $p\ge2$, the logarithm is
+at most $4k/p$. For $1\le k\le p$, $p\ge2$, the same substitution
+reduces the bound to the product of a $p^{-3}$ integral and the
+integral of $u^{-2}\log^2((1+u)/(1-u))$ on $(0,1)$; this is finite
+at both endpoints. Symmetry covers $k>p$. The bare, screened and
+retarded terms are all dominated by the bare kernel. For the
+phonon part, the free-width bound and \eqref{eq:sp-scalar} give
+$\int\dd\mu_n\le\pi D(\sqrt E/\omega_n+1/\sqrt{2\omega_n})$.
+The Lorentzian matrix is bounded by the Schur test (both folds
+have bounded row sums), and multiplying by the diagonal weights
+$\sqrt{\int\dd\mu_n}$ on either side is compact since those weights
+vanish at infinity. Thus the real symmetric full kernel defines a
+compact self-adjoint operator on the specified Hilbert space.
+
+Let $J:\ell^2(\mathbb N_0)\to\mathcal H_t$ take $e_n$ to the
+normalized constant $(t/P_n)^{1/2}$ in fibre $n$, zero elsewhere.
+Write $A_D=J^*\mathcal A_D(s)J$ for the exact signed compression and
+$B_D$ for the phonon compression:
+\begin{equation}\label{eq:sp-phononmatrix}
+ (B_D)_{nm}=\sqrt{P_nP_m}(f_{|n-m|}+f_{n+m+1}).
+\end{equation}
+The full phonon part vanishes on $(J\ell^2)^\perp$. For any one
+frequency pair, both screened pairing folds together have absolute
+row and column integrals bounded by $2t C_{\rm rad}W^{-3/2}$ from
+\eqref{eq:sp-radial}; the column uses symmetry with the roles of
+$n,m$ exchanged. The integral Schur test on these two fibres and
+the unit normalization of $Je_n,Je_m$ yield
+\begin{equation}\label{eq:sp-fibrecoulomb}
+ |(A_D-B_D)_{nm}|/\alpha\le C_pD^{-3},\qquad
+ C_p=16\sqrt3\,\pi^2 b^2 C_{\rm rad}(2/c_{\rm w})^{3/2}a^{-2}.
+\end{equation}
+In fact $2t C_{\rm rad}W^{-3/2}/\alpha
+=8\pi^2 C_{\rm rad}(2/c_{\rm w})^{3/2}D^{-3}$, so the displayed
+constant suffices. The estimate is for individual pairs, not a
+norm bound on the full screened operator. In particular
+$|(B_D)_{00}-1|\le(V_0+3A_* /(2l))D^{-4}$ by
+\eqref{eq:sp-fixedbounds} and \eqref{eq:sp-phononmatrix}.
+
+Let $\Pi_N$ project to $0,\ldots,N-1$ on $\ell^2$. We will prove
+\begin{equation}\label{eq:sp-block}
+ \bigl\|\Pi_N[(A_D-I)/\alpha-K_s]\Pi_N\bigr\|
+ \le C_fN^3D^{-2},
+\end{equation}
+with the same bound for $B_D$ instead of $A_D$. For explicit constants set
+\begin{align*}
+ C&=(E_*+A_*R(1+H_*)+2Q_*R^2)/l,\qquad C'=(Q_*+C)/l,\\
+ W_c&=4C+C',\qquad J_*=3R^2/(2l),\qquad H_s^*=8\pi b,\\
+ F_*&=36(1+J_*)+84W_c+16J_*A_*,\\
+ C_{\rm add}&=8A_*(H_s^*+5+F_*+D_c),\\
+ C_d&=12F_*+12D_c+30C(H_s^*+5)+4A_*(H_s^*+5)\\
+    &\quad +8A_*+C_p+C_{\rm add},\\
+ C_o&=2C'+3A_*+C_p,\qquad C_f=9C_d+3C_o .
+\end{align*}
+Here $C_{\rm add}$ is redundant slack. In addition to the preceding
+conditions take $D^2\ge10\max(1,C,C')$, $D^2\ge2N+2$ and
+$2C x_N\le D^4$. To control the off-diagonal normal sum put
+$M=\lceil D^2\rceil$, $S_n^{\rm off}=\sum_{m\ne n}w_{nm}r_m^2P_m$,
+and $a_{nm}=|n-m|^{-2}-(n+m+1)^{-2}$ for $m\ne n$.
+By \eqref{eq:sp-fixedbounds}, $U_m\le Cx_m$ and $V_m\le C'x_m$.
+For $m\le M$, $|r_m^2P_m-1|\le W_c x_mD^{-4}$: use
+$r_m^2P_m=r_m(1+\zeta_m)$ and $|\zeta_m|\le Q_*D^{-4}\le1/2$.
+For all $m$, $r_m^2P_m\le J_* x_m$. In addition
+\[
+ |w_{nm}/\alpha-a_{nm}|\le\alpha(|n-m|^{-4}+(n+m+1)^{-4}),
+ \qquad
+ a_{nm}=\frac{x_nx_m}{(n-m)^2(n+m+1)^2}\ge0.
+\]
+The error bound follows from $f_j/\alpha=1/(j^2+\alpha)$ for
+$j\ge1$. For $m\ge2n+2$, $a_{nm}x_m\le36 x_n/m^2$ by
+$m-n\ge m/2$, $n+m+1\ge m$ and $x_m\le3m$.
+For $m<2n+2$, use $x_m\le3x_n$ and the direct squared-denominator
+row sum at most $4$. It follows that
+$\sum_{m>M} a_{nm}x_m\le36 x_n/M$ if $M\ge2n+2$, and
+$\sum_{m\ne n} a_{nm}x_m\le84 x_n$. For the inverse fourth powers,
+$x_m\le x_n(1+2|n-m|)$ and $x_m\le2(n+m+1)$ give
+\[
+ \sum_{m\ne n}x_m\bigl[|n-m|^{-4}+(n+m+1)^{-4}\bigr]
+ \le x_n[2\zeta(4)+6\zeta(3)]\le16x_n
+\]
+using the integral test. Subtract $\sum_{m\ne n}a_{nm}$ from
+$S_n^{\rm off}/\alpha$: the Lorentzian replacement costs at most
+$16J_*\alpha x_n$, the mass replacement for $m\le M$ at most
+$84 W_c x_nD^{-4}$, and the tail at most $36(1+J_*)x_n/M$.
+Thus for $n<N$,
+\begin{equation}\label{eq:sp-block-row}
+ \left|S_n^{\rm off}/\alpha-(2H_n+x_n^{-2})\right|
+ \le F_* x_nD^{-2},\qquad H_n=\sum_{j=1}^n j^{-2},\quad H_0=0.
+\end{equation}
+For the exact row difference, the direct sum is $H_n+\zeta(2)$;
+the reflected sum excluding $m=n$ is $\zeta(2)-H_n-x_n^{-2}$.
+In particular the excluded term contributes $+x_n^{-2}$ to the
+normal difference, including at $n=0$.
+
+With $T_n=\varepsilon x_n+S_n^{\rm off}+\mathcal E_n$ and $f=f_{x_n}$,
+the $m=n$ term of \eqref{eq:sp-exactnormal} gives
+$P_n=(1-T_n/r_n^2)/(1-f)$. The even phonon fold yields the exact
+identity
+\begin{equation}\label{eq:sp-diagonal-identity}
+ \frac{(B_D)_{nn}-1}{\alpha}
+ =\frac{2 f/\alpha-(1+f)T_n/(\alpha r_n^2)}{1-f} .
+\end{equation}
+In particular the factor $1+f$ multiplies all of $T_n$.
+Its limiting contribution is found from
+$U=T_n/\alpha$, $U^0=8\pi s x_n+2H_n+x_n^{-2}$; by
+\eqref{eq:sp-enbound} and \eqref{eq:sp-block-row},
+$|U-U^0|\le F_*x_nD^{-2}+D_cD^{-3}$ and
+$U^0\le(H_s^*+5)x_n$. On this block $|r_n-1|\le1/2$ and
+$0\le f\le\alpha\le1/2$. Thus
+$(1+f)/(r_n^2(1-f))\le12$ and its absolute difference from one
+is at most $(30Cx_n+4A_*)D^{-4}$, by
+$|r_n^{-2}-1|\le10|r_n-1|$ and $(1+f)/(1-f)-1\le4f$.
+Also $|2f/[\alpha(1-f)]-2x_n^{-2}|\le8A_*D^{-4}$ using
+$|f/\alpha-x_n^{-2}|\le\alpha x_n^{-4}$. Therefore the limiting
+diagonal is $x_n^{-2}-2H_n-8\pi s x_n$, and the deviation is
+at most $C_d x_n^2 D^{-2}$ even after the signed correction
+\eqref{eq:sp-fibrecoulomb}. For $n\ne m$,
+$|\sqrt{P_nP_m}-1|\le\max(V_n,V_m)D^{-4}$ since the geometric
+mean lies between the two masses. The two even Lorentzians and the
+signed correction give the absolute bound
+$\left|(A_D)_{nm}/\alpha-[|n-m|^{-2}+(n+m+1)^{-2}]\right|\le C_o x_N D^{-3}$.
+The limits are the entries of $K_s$ in \eqref{eq:matrix}. Since $x_N\le3N$
+for $N\ge1$, the dimension times the maximum entry error gives
+\eqref{eq:sp-block}. The bounds remain valid if the signed
+correction is omitted throughout.
+
+\subsection{Full signed comparison and tail control}
+
+Write $\mathcal A_D=\mathcal B_D-\mathcal C_D+\mathcal R_D$,
+where $\mathcal B_D$ is the full phonon operator, $\mathcal C_D$
+has kernel $2t A$, and $\mathcal R_D$ has kernel
+$t(R_{|n-m|}+R_{n+m+1})$. The bare form $\mathcal C_D$ is positive
+semidefinite. On finite-frequency, bounded functions of compact
+momentum support, it is a positive constant times the
+three-dimensional convolution form of $|k-p|^{-2}$ applied to
+the radial function $\sum_n d_n(y(p))\phi_n(y(p))$.
+This follows directly by undoing the angular average and using
+$\rho_D(y)\dd y=(D/\sqrt2)p^2\dd p$. The convolution form is
+nonnegative: write $|k-p|^{-2}=\int_0^\infty e^{-u|k-p|^2}\dd u$,
+use the nonnegative Fourier transform of each Gaussian, and
+interchange by the locally integrable absolute majorant on the
+compact support. Boundedness extends this form inequality to
+$\mathcal H_t$. Only this bare contribution can be dropped for
+an upper bound. Pointwise nonnegativity of the retarded kernel
+is not used as positive semidefiniteness.
+
+In the true measure each radial integral of one retarded fold
+is bounded by $t C_{\rm rad} W^{-3/2}$ times $c_j$. The direct and
+reflected sums of $c_j$ are each at most $L_a$; the latter follows
+by summing a subset of the positive transfers. The symmetric Schur
+test, with constant weight one in $\mathcal H_t$, gives the full-index
+bound
+\begin{equation}\label{eq:sp-retnorm}
+ \|\mathcal R_D\|/\alpha\le C_rD^{-3},\qquad
+ C_r=8\pi^2 L_a C_{\rm rad}(2/c_{\rm w})^{3/2}.
+\end{equation}
+Thus all high-index retarded rows are included. A lower bound on
+the full signed top will instead use the signed finite compression
+and keep both screened folds exactly.
+
+Put $K^{\rm ph}_D=(B_D-I)/\alpha$ on $\ell^2$.
+By \eqref{eq:sp-rtheta}, bounding $w_{nn}\le1$ and using $H_*$ for
+the off-diagonal sum,
+\[
+ r_n^2\le\varepsilon x_n+\tfrac32 r_n+\tfrac32\alpha R H_*\sqrt{x_n}
+ \le C_{r0}(1+D^{-4}x_n),\qquad
+ C_{r0}=\max\{9/4,2E_*+3A_*R H_*\}.
+\]
+The second inequality uses $3r_n/2\le r_n^2/2+9/8$ and
+$\sqrt{x_n}\le x_n$. Define $u_n=r_n^2\sqrt{P_n}>0$ and
+$b_{nm}=\sqrt{P_nP_m}w_{nm}/\alpha$. Equation
+\eqref{eq:sp-exactnormal} gives
+$\sum_m b_{nm}u_m/u_n=(1-(\varepsilon x_n+\mathcal E_n)/r_n^2)/\alpha$.
+The sums converge by that identity. Separating the reflected phonon
+fold twice from \eqref{eq:sp-phononmatrix} shows that for finitely
+supported $v$,
+\begin{align*}
+ \langle v,K^{\rm ph}_D v\rangle
+ ={}&-\sum_{n<m} b_{nm}u_nu_m\left|\frac{v_n}{u_n}-\frac{v_m}{u_m}\right|^2\\
+ &-\sum_n\frac{\varepsilon x_n+\mathcal E_n}{\alpha r_n^2}|v_n|^2
+ +\langle v,\mathcal H_D v\rangle,\\
+ (\mathcal H_D)_{nm}={}&2\sqrt{P_nP_m}f_{n+m+1}/\alpha.
+\end{align*}
+Here the diagonal $b_{nn}$ cancels in the weighted difference of
+operator and row term. The transformation requires no $\ell^2$
+assumption on $u$. By positive masses and \eqref{eq:sp-fixedbounds}
+the last matrix has norm at most $6/l$ by Schur, not by a positivity
+claim for its form. Since $x/(1+D^{-4}x)$ increases in $x>0$, on the
+frequency tail $n\ge N$ we obtain
+\begin{equation}\label{eq:sp-ph-tail}
+ \sup\sigma((K_D^{\rm ph})_{\rm tail})\le
+ -\frac{8\pi a x_N}{C_{r0}(1+D^{-4}x_N)}+\frac6l.
+\end{equation}
+Finite support is dense and $K_D^{\rm ph}$ is bounded at each fixed
+$D,t$, so the estimate extends to the entire frequency tail.
+
+For the limit, $K_s=H-8\pi sX$ as in \eqref{eq:matrix}, with
+$X=\operatorname{diag}(x_n)$ and domain $\sum_n x_n^2|v_n|^2<\infty$.
+The absolute row sums of $H$ are at most $13$: the diagonal
+magnitude is at most $5$ and the off-diagonal row sum at most $6$.
+Thus $H$ is bounded symmetric, and bounded self-adjoint perturbation
+of the diagonal gives self-adjointness on the stated domain.
+The diagonal has compact resolvent, and the resolvent identity
+preserves compactness upon adding $H$. In particular $K_s$ is
+bounded above and has a largest eigenvalue. Its tail is bounded
+above by $13-8\pi a x_N$. For both $K_s$ and $K_D^{\rm ph}$ the
+finite/tail cross block has norm at most $M_0=\max(9/l,6)$: the
+off-diagonal row sums before multiplying by the phonon mass factors
+are at most $6$ after division by $\alpha$, by the two inverse-square
+sums. The mass factors are at most $3/(2l)$.
+
+Choose
+\begin{align*}
+ \kappa&=\min(2\pi a/C_{r0},4\pi a),\qquad
+ B_*=2+H_s^*+C_d+M_0+6/l,\\
+ N_0&=\left\lceil 1+\max\{(B_*+6/l)/\kappa,\ 13/(4\pi a),\
+                   2B_*/\kappa,\ 2/\kappa\}\right\rceil .
+\end{align*}
+If $N\ge N_0$ and $D^4\ge x_N$, both tails are at most
+$-\kappa x_N$. Their finite-section tops are at least $-B_*$,
+using the $e_0$ trial and the preceding diagonal estimate for
+$K_D^{\rm ph}$. This also gives a one-sided estimate for the
+full signed operator compressed to the actual Hilbert subspace
+of frequencies $n\ge N$: after subtracting $I$ and dividing by
+$\alpha$, its quadratic form there is bounded above by
+\[
+ \bigl[\max\{-\kappa x_N,-\alpha^{-1}\}+C_rD^{-3}\bigr]\|v\|^2.
+\]
+Indeed the phonon action is the constant-fibre tail or zero on its
+orthogonal complement; the bare form has a minus sign and
+\eqref{eq:sp-retnorm} bounds all retarded contributions. In
+particular no small-norm claim is made for the bare cross block.
+
+For either $K_D^{\rm ph}$ or $K_s$, let $\beta$ be the largest
+finite-block eigenvalue. On a normalized split vector with head and
+tail norms $p,q$, the Rayleigh quotient is at most
+$\beta+2M_0 p q-(\beta+\kappa x_N)q^2$.
+Since $\beta+\kappa x_N\ge\kappa x_N/2>0$, completing the square
+bounds the difference between the full and finite tops by
+$M_0^2/(\beta+\kappa x_N)\le 4M_0^2/(\kappa N)$; the finite trial
+also gives the reverse inequality without any error. The form
+argument for $K_s$ applies on its domain and hence to its spectral
+supremum.
+
+\begin{theorem}[Uniform signed spectral limit]\label{thm:sp-window}
+For the stated N1 branch, fix $0<a\le b<\infty$ and $\epsilon_b>0$.
+At $t=sD^2$, $s\in[a,b]$, $0<P\le t$, one has
+\begin{equation}\label{eq:sp-top}
+ \left|\frac{\sup\sigma(\mathcal A_D(s))-1}{\alpha}-\sup\sigma(K_s)\right|
+ \le (C_f+8M_0^2/\kappa+C_r)D^{-1/4}
+\end{equation}
+for all $D\ge D_{\rm sp}$, uniformly over those pairs of $s,P$.
+One sufficient threshold is the maximum of the following numbers:
+\begin{gather*}
+ 16,\quad D_0,\quad a^{-1/2},\quad (2Q_*)^{1/4},\quad (2A_*)^{1/4},
+ \quad (8/(c_{\rm w}a^2))^{1/8},\quad \sqrt{10\max(1,C,C')},\\
+ (6C)^{4/15},\quad N_0^4,\quad (2C_r)^{1/3},\quad
+ [2(V_0+3A_* /(2l))]^{1/4},\quad (4A_*C_p)^{1/7}.
+\end{gather*}
+\end{theorem}
+\begin{proof}
+Take $N=\lfloor D^{1/4}\rfloor$. The threshold gives the
+conditions used in \eqref{eq:sp-block} through \eqref{eq:sp-ph-tail}, including
+$D^2\ge2N+2$, $D^4\ge x_N$, $2C x_N\le D^4$, and
+$N\ge\max(N_0,D^{1/4}/2)$. It also gives $(B_D)_{00}\ge1/2$,
+so the full phonon top equals the positive top of $B_D$, not the
+zero on its orthogonal complement. The signed upper bound is the
+phonon top plus $\|\mathcal R_D\|$, by positivity of the bare form.
+Use the tail estimate for $K_D^{\rm ph}$ and then \eqref{eq:sp-block}
+for $B_D$ to bound the normalized upper error relative to
+$\sup\sigma(K_s)$ by $4M_0^2/(\kappa N)+C_fN^3D^{-2}+C_rD^{-3}$.
+For the lower bound, the $J$-image of the first $N$ fibres gives
+exact signed Rayleigh trials for the full operator, so
+\eqref{eq:sp-block} for $A_D$ and the tail bound for $K_s$ bound the
+opposite error by $C_fN^3D^{-2}+4M_0^2/(\kappa N)$. Substitution
+of $N$ proves \eqref{eq:sp-top}. Moreover $(A_D)_{00}\ge1/4$
+by \eqref{eq:sp-fibrecoulomb} and the threshold, so the signed top
+is a genuine positive eigenvalue by compactness. The argument proves
+a top spectral limit, not norm convergence or a resolvent assertion
+about the full operator.
+\end{proof}
+
+For clarity, the $K_s$ tail bound alone shows that the tops of its
+finite sections converge locally uniformly in $s$: for any fixed
+$[a,b]$, the finite top is at least $1-8\pi b$ and the cross norm
+is at most $6$, so the same block argument applies with
+$13-8\pi a x_N$ on the tail. Hence $\mu(s)=\sup\sigma(K_s)$
+is continuous. Since $X\ge I$, increasing $s$ from $s_1$ to $s_2$
+decreases each unit Rayleigh quotient by at least $8\pi(s_2-s_1)$.
+The $0,1$ block has diagonals $1-8\pi s$ and $-17/9-24\pi s$
+and off-diagonal $5/4$. The trial $(1,1/2)$ therefore gives
+$64/45-(56\pi/5)s$, while the full upper bound is $13-8\pi s$.
+With $333/106<\pi<22/7$ these give a positive lower bound
+$16/1125$ at $s=1/25$ and negative upper bound $-551/265$ at
+$s=3/5$. (The rational bounds follow, for example, by using the
+four- and one-term arctangent sums in Machin's identity for the
+lower estimate, and the three- and two-term sums for the upper.)
+Thus the top has a unique zero $s_*$. In a compact window of the
+theorem a full \emph{top}-eigenvalue crossing at one is within
+$(C_f+8M_0^2/\kappa+C_r)D^{-1/4}/(8\pi)$ of $s_*$. The estimate
+makes no such claim for lower-mode crossings. Turning spectral
+signs into bounded-gap onset statements additionally requires the
+fixed-$D$ bounded-gap/Hilbert-space equivalence, temperature
+continuity and a high-temperature exclusion; none of those follows
+from the finite-block limit alone.

@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfusetitle,pdfauthor={Davis Rens}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\title{A spectral limit for a dynamically screened pairing onset}
+\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a mathematical family of full-band linearized pairing equations with plasma energy $P$ varied independently of the screening wave number. The family has a free-initialized normal branch and dynamic Coulomb screening exact within the stipulated model. Let $D$ be the inverse Fermi-momentum parameter ($k_F=\sqrt{2}/D$). As $D\to\infty$, the linear onset energy divided by $D^2$ converges uniformly over every finite positive $P$ to the unique zero of the top eigenvalue of an explicit self-adjoint operator. This includes unbounded and oscillatory $P/D^2$. A computer-assisted rational certificate encloses the zero between $131117/2500000$ and $131119/2500000$. We distinguish the full signed operator from its finite-frequency compression. This is not a physical jellium trajectory, a measurement or a material prediction.
+\end{abstract}
+\noindent\textbf{Keywords:} linearized gap equation; dynamic screening; spectral asymptotics; rational certificate.\\
+\textbf{MSC 2020:} 47A10, 47A75, 81Q10.
+
+\section{Introduction}
+Linearized imaginary-axis Eliashberg equations determine the superconducting transition through a kernel eigenvalue condition; see Carbotte \cite{Carbotte1990}, especially Sections II.A and II.F. In an antiadiabatic regime with strong dynamic Coulomb screening, a continuum treatment keeps both frequency folds and the energy dependence of the normal width. A useful mathematical question is whether the onset scales as $D^2$ and, if so, whether the prefactor has an explicit spectral characterization independent of the allowed plasma sequence.
+
+Rietschel and Sham \cite{Rietschel1983} numerically solved a linearized momentum- and imaginary-frequency-dependent gap equation with dynamically screened RPA jellium interaction and normal self-energy. Grabowski and Sham \cite{Grabowski1984} studied a frequency-dependent boson-mediated gap equation for the electron gas with a plasmon-pole interpolation, using an approximate solution; their treatment has substantial model-level overlap. They express energies in Fermi-energy units and momenta in Fermi-momentum units, report a reduced $T_c/\epsilon_F$, and vary the dimensionless density parameter $r_s$ numerically over roughly zero to eight, including examples at two and five, with model parameters density-dependent through the Coulomb coupling. Their result is a qualitative finite-range trend, not an asymptotic limit or limiting operator. In contrast, our result concerns a specified family and proves a large-$D$ onset asymptotic; we do not identify $D$ with $r_s$. Takada \cite{Takada1978} numerically studied density-dependent onset and critical-temperature maxima in two- and three-dimensional plasmon-pole models, with temperature expressed in effective-Rydberg units. Thus parameter scaling in Coulomb units is prior art. Takada \cite{Takada1980} also treated the plasmon mechanism together with polar optical phonons in SrTiO$_3$. Davydov et al. \cite{Davydov2020} included dynamically screened Coulomb interaction in both anomalous and mass-renormalization equations in material-specific numerical Eliashberg calculations. For a different limit, Pimenov and Chubukov \cite{Pimenov2022} review pairing from frequency-dependent repulsion, including sign-changing Matsubara gaps and critical-repulsion behaviour.
+
+For static BCS models, a spectral-threshold characterization of the critical temperature is also prior art: Hainzl et al. \cite{Hainzl2008} characterize it through a negative eigenvalue of a linear operator. Frank et al. \cite{Frank2007} prove a weak-coupling critical-temperature asymptotic in terms of a Fermi-sphere operator, and Hainzl and Seiringer \cite{HainzlSeiringer2008} refine the weak-coupling asymptotic using spectral analysis of the linearized BCS equation. In contrast to these cited works, our contribution is a rigorous large-$D$ limit for the dynamically screened model specified below, its explicit limiting operator $K_s$, and a certified bracket for its spectral threshold. This comparison concerns the cited works and is not a claim of global priority.
+
+The analysis retains the exact normal-width dependence and both screened pairing folds within the stipulated model; it does not establish that the screening is physically validated. The uniform large-$D$ limit holds with $P$ varied independently of the screening wave number and is not an assertion about a physical jellium trajectory. The appendices provide the normal-branch, full-operator and finite-$D$ estimates, and give a reproducible exact-rational certificate for the limiting constant.
+
+\section{Model}\label{sec:model}
+Take $D\ge1$, $\epsilon_b>0$, and the family $H=m=\lambda_{\rm ph}=\Omega=1$, $k_F=\sqrt2/D$, $E=D^{-2}$, and $\rho_D(y)=D\sqrt{y+E}$ for $y\ge-E$. Thus $D\to\infty$ means $k_F\to0$ in these model units. Write $t=k_B T>0$, $x_n=2n+1$, $\omega_n=\pi t x_n$, and
+\[
+ f_j=\frac1{1+(2\pi t j)^2},\qquad
+ k(x)=\sqrt{2(x+E)}.
+\]
+In Hartree atomic units, the density of states per spin and the Thomas-Fermi wave number are
+\[
+ N(0)=\frac{k_F}{2\pi^2},\qquad k_{\rm TF}^2=\frac{8\pi N(0)}{\epsilon_b}.
+\]
+The static three-dimensional Lindhard factor is
+\[
+ L(u)=\frac12+\frac{1-u^2}{4u}
+ \log\left|\frac{1+u}{1-u}\right|,
+ \quad u>0,\ u\ne1,
+\]
+with continuous values $L(0)=1$ and $L(1)=1/2$. Its positivity follows directly for $u<1$ and for $u>1$ from
+$L(u)=\frac12\int_0^1(1-v^2)/(u^2-v^2)\dd v$.
+We treat the positive plasma energy $P=E_p$ as a parameter varied independently of $k_{\rm TF}(D)=\sqrt{4k_F/(\pi\epsilon_b)}$ in this mathematical family; it is an energy, not an angular frequency. This independent variation does not specify a physical jellium trajectory. Let
+\[
+ \mathcal E(q)=P\sqrt{1+\frac{q^2}{k_{\rm TF}^2 L(q/(2k_F))}},
+ \qquad v(q)=\frac{4\pi}{\epsilon_b q^2}.
+\]
+With this normalization and the angular average
+\[
+ \langle g\rangle_{k,p}=\frac1{2kp}\int_{|k-p|}^{k+p}qg(q)\dd q,
+\]
+with limiting values at zero and the logarithmic diagonal interpreted under the energy integral, set
+\[
+ A=N(0)\langle v\rangle,\quad
+ R_j=N(0)\left\langle\frac{vP^2}{\mathcal E(q)^2+(2\pi tj)^2}\right\rangle,
+ \quad S_j=A-R_j.
+\]
+All three kernels depend on the incoming and outgoing momenta. The normal branch is the limit of iteration from $Z^{(0)}=1$ of
+\begin{align*}
+ Z_n(x)=1+\frac{t}{\omega_n}\sum_{m\ge0}\int_{-E}^\infty
+ &\rho_D(y)\bigl[f_{|n-m|}-f_{n+m+1}\\[-2pt]
+ &+R_{|n-m|}-R_{n+m+1}\bigr]
+ \frac{\omega_m Z_m(y)}{[\omega_m Z_m(y)]^2+y^2}\dd y.
+\end{align*}
+The screened kernels here and below are evaluated at $k(x),k(y)$. In terms of that branch, the exact linear gap equation is
+\begin{align}\label{eq:gap}
+ \phi_n(x)=t\sum_{m\ge0}\int_{-E}^\infty
+ \frac{\rho_D(y)\phi_m(y)
+ [f_{|n-m|}+f_{n+m+1}-S_{|n-m|}-S_{n+m+1}]}
+ {[\omega_m Z_m(y)]^2+y^2}\dd y.
+\end{align}
+A bounded gap belongs to $\ell^\infty(\N;L^\infty([-E,\infty)))$. Define $T_{\rm lin}(D,P)$ as the supremum of temperatures admitting a nonzero bounded-gap solution, and as zero if none exists. We write $t_{\rm lin}=k_B T_{\rm lin}$ and suppress $P$ when it is clear. This is an exact continuum model, with no sparse-frequency sampling, finite-band cutoff, extra normal energy shift or artificial deletion of a Coulomb fold.
+
+The following properties summarize estimates established in the appendices. They are stated here to display the scope of the proof, not as extra assumptions.
+\begin{enumerate}
+\item[(H1)] The free-initialized N1 iterates converge to the stated normal branch, and the normal comparison, width floor and scalar integral estimates hold in the windows used below.
+\item[(H2)] For each compact $0<a\le s\le b$, uniformly over all finite $P>0$, the full signed Hilbert-space pairing operator $\mathcal A_D(s)$ satisfies, with $t=sD^2$ and $\alpha=(4\pi^2t^2)^{-1}$,
+\begin{equation}\label{eq:conv}
+ \sup_{s\in[a,b]}\left|\frac{\sup\sigma(\mathcal A_D(s))-1}{\alpha}
+ -\sup\sigma(K_s)\right|\le C(a,b)D^{-1/4}.
+\end{equation}
+The constant and the sufficiently-large-$D$ threshold are independent of $P$. The estimate includes the full signed operator, not just a finite matrix; see Section~\ref{sec:uniform-proof}.
+\item[(H3)] At fixed $D$ and finite $P$, the top eigenvalue is continuous in temperature; the Hilbert unit eigenfunction and bounded-gap solution conditions agree at eigenvalue one; and a sufficiently high-temperature exclusion holds. The all-$P$ ceiling of Theorem~\ref{thm:ceiling} holds.
+\end{enumerate}
+The last two properties cover more than the spectral limit: in particular, they rule out unit eigenfunctions below the top mode when the top is below one. They cannot be replaced by a statement about a top-mode crossing alone.
+
+\section{Limiting spectral problem and results}
+Let $H_n=\sum_{j=1}^n j^{-2}$, $H_0=0$, and $X=\operatorname{diag}(x_n)$ on $\ell^2(\N)$. For $s>0$, define $K_s=H-8\pi sX$, where $H$ has entries
+\begin{equation}\label{eq:matrix}
+ H_{nn}=x_n^{-2}-2H_n,\qquad
+ H_{nm}=|n-m|^{-2}+(n+m+1)^{-2}\quad(n\ne m).
+\end{equation}
+Here $H$ is a bounded self-adjoint matrix, so $K_s$ is self-adjoint on $\mathcal D(X)$ and has compact resolvent.
+
+The spectral threshold of $K_s$ below is an explicit limiting threshold in this dynamic model; the characterization of a critical temperature through spectral conditions for static BCS models is already established in the works cited in the introduction.
+
+\begin{lemma}[Crossing]\label{lem:crossing}
+The top eigenvalue $\mu(s)=\sup\sigma(K_s)$ is continuous and strictly decreasing, and for $s_2>s_1>0$,
+\[\mu(s_2)\le\mu(s_1)-8\pi(s_2-s_1).\]
+It has exactly one zero $s_*>0$. In particular $1/25<s_*<3/5$.
+\end{lemma}
+\begin{proof}
+The form inequality follows from $X\ge I$. Compact resolvent gives an attained top eigenvalue. The finite-section eigenvalues converge locally uniformly by the confining diagonal and bounded off-diagonal part, so $\mu$ is continuous. The trial vector $(1,1/2,0,\ldots)$ has Rayleigh quotient $64/45-(56\pi/5)s$, while the row-sum bound gives $\mu(s)\le13-8\pi s$. These expressions are respectively positive at $1/25$ and negative at $3/5$, using $333/106<\pi<22/7$. Continuity and the strict slope give existence and uniqueness.
+\end{proof}
+
+\begin{theorem}[Computer-assisted rational enclosure]\label{thm:certificate}
+For the operator \eqref{eq:matrix}, independently of its identification with a pairing onset,
+\[ \frac{131117}{2500000}<s_*<\frac{131119}{2500000},
+ \qquad U-L=\frac1{1250000}. \]
+Here $L$ and $U$ denote the displayed lower and upper fractions. The proof uses exact finite rational computations.
+\end{theorem}
+The complete exact-rational verification, including the finite checks and the infinite tail, is given in Section~\ref{sec:rational-proof}.
+
+\begin{theorem}[All-plasma ceiling]\label{thm:ceiling}
+For every $D\ge1$ and finite $P>0$,
+\[t_{\rm lin}(D)\le\max\{P,C_{\rm fix}D^2\}.\]
+The constant is defined explicitly by
+\begin{align*}
+g&=\frac{4\pi^2}{1+4\pi^2},&
+A_0&=\frac{13}{12},\\
+B_0&=\frac{\zeta(3/2)}{2\pi^2},&
+k_0&=\frac{3\sqrt\pi(A_0+\sqrt2B_0)}{\pi},\\
+c_{\rm ph}&=\frac{4A_0}{\pi}+k_0,&
+C_c&=\frac{16\,8^{1/4}A_0}{3\pi^2\epsilon_b\sqrt\pi},\\
+c_n&=4(1+c_{\rm ph}+C_c)^2,&
+q_0&=c_{\rm ph}\sqrt{c_n}+C_cc_n^{1/4},\\
+b_0&=\frac{2\pi^2g^2}{9},&
+P_0&=\frac{3[2+3\sqrt3\zeta(3/2)]}{8\pi^2g},\\
+C_0&=\frac{16\sqrt2}{\epsilon_b},&
+v_0&=C_0\left(\frac2{b_0^{3/2}}+
+\frac3{\sqrt\pi b_0}+\frac3{\pi\sqrt{b_0}}\right),\\
+C_{\rm fix}&=\max\{1,16C_c^4c_n,(4k_0^4)^{-1},
+8q_0P_0,64q_0^2v_0^2\}.&&
+\end{align*}
+It depends on the fixed model parameters, not on $D$ or $P$.
+\end{theorem}
+\begin{proof}
+The full-Coulomb Schur exclusion and the reduction to the displayed constant are proved in Section~\ref{sec:finite-schur}.
+\end{proof}
+
+\begin{theorem}[Plasma-uniform onset]\label{thm:uniform}
+Fix $\epsilon_b>0$ and vary $P>0$ independently of $k_{\rm TF}(D)$ as specified above. There are constants $B_{\rm unif},D_{\rm unif}>0$, independent of $P$, such that for all $D\ge D_{\rm unif}$ and every finite $P>0$, \eqref{eq:gap} has no nonzero bounded-gap solution when $t\ge B_{\rm unif}D^2$. Moreover,
+\[
+ \lim_{D\to\infty}\sup_{0<P<\infty}
+ \left|\frac{t_{\rm lin}(D,P)}{D^2}-s_*\right|=0.
+\]
+Consequently the same limit holds for every positive finite $P(D)$, including unbounded or oscillatory $P(D)/D^2$.
+\end{theorem}
+\begin{proof}
+Section~\ref{sec:uniform-proof} proves the uniform ceiling and full signed-operator comparison, and then the onset statement using the crossing lemma and bounded-gap equivalence.
+\end{proof}
+
+\begin{theorem}[Bounded plasma]\label{thm:bounded}
+With fixed $\epsilon_b>0$, suppose $0<P(D)\le\overline P<\infty$. Then
+\[\frac{t_{\rm lin}(D)}{D^2}\longrightarrow s_* .\]
+The convergence is uniform over all positive plasma sequences with the same bound $\overline P$, including oscillatory sequences.
+\end{theorem}
+\begin{theorem}[Growing plasma]\label{thm:growth}
+If $c\in[0,1/25)$ and $0<P(D)\le cD^2$ eventually, then $t_{\rm lin}(D)/D^2\to s_*$. The convergence is uniform over classes with common $c$ and common eventual-start index, and over a common envelope $P(D)\le e(D)D^2$ with $e(D)\to0$.
+\end{theorem}
+\begin{theorem}[Every fixed quadratic plasma ratio]\label{thm:quadratic}
+Let $P(D)=\lambda D^2$ with fixed $\lambda>0$. Then
+\[
+ \frac{t_{\rm lin}(D)}{D^2}\longrightarrow s_*.
+\]
+The canonical rescaled signed frequency compression has norm-resolvent limit $K_s$, independently of $\lambda$, and the rescaled full signed top eigenvalue has the corresponding limit. In particular, the iterated limit as $\lambda\to\infty$ of the fixed-$\lambda$ asymptotic equals $s_*$. The convergence assertion is also covered by Theorem~\ref{thm:uniform}; the norm-resolvent assertion is specific to the fixed-ratio result.
+\end{theorem}
+\begin{proof}[Proof of Theorems~\ref{thm:bounded} and \ref{thm:growth}]
+Let $a<b$ and suppose $P\le aD^2$ eventually. On any compact interval in $(a,b)$, \eqref{eq:conv} transfers the sign of $\mu(s)$ to the sign of $\sup\sigma(\mathcal A_D(s))-1$, uniformly away from $s_*$. If a fixed $s<s_*$ lies in this window, the full top is above one at $sD^2$. By temperature continuity and high-temperature exclusion it crosses one at a higher temperature; (H3) makes that crossing a bounded-gap solution, so the onset is at least $sD^2$. Conversely, on a compact interval strictly above $s_*$ the full top is below one for large $D$, hence no unit eigenfunction of any mode exists there. The all-$P$ ceiling excludes temperatures above a sufficiently large multiple of $D^2$. Approaching $s_*$ from both sides proves the limit whenever a common lower window endpoint $a<s_*$ also satisfies $P\le aD^2$ eventually.
+
+For bounded $P$ choose any small fixed $a>0$. For $P\le cD^2$, choose $c<a<1/25<s_*$. The same choices work uniformly for common $c$; an envelope tending to zero eventually lies below any such $c>0$. No monotonicity of the onset in $D$ or $T$ is used.
+\end{proof}
+
+\section{Proof mechanism}
+The normal comparison writes $Z_n=B_n+C_n$ and controls $C_n$ and the actual width uniformly. Setting $r_n^2=2x_nB_n/(\pi D^2t)$, the scalar integral is expressed through $r_n$ with controlled error. On a fixed frequency block the rescaled matrix tends to \eqref{eq:matrix}.
+
+The upper bound cannot discard the entire Coulomb interaction: only the instantaneous bare contribution is positive semidefinite, and it enters with a negative sign. The retarded part is controlled in full operator norm rather than assumed positive semidefinite. The lower bound keeps both screened folds in finite-block trials. A ground-state transform controls the high-frequency phonon tail. The fixed-ratio argument uses a ratio-dependent width box and an $O(D^{-3})$ full-domain pole Schur bound after scaling. The plasma-uniform argument instead uses a static-screening integral to control the full retarded form independently of $P$ and obtains a uniform quadratic ceiling.
+
+\section{Limitations and open regimes}
+The family has dynamic screening exact within the stipulated model and is not a prediction for a measured material or a validation of physical screening. A finite-frequency approximation or a different normal branch does not inherit these results automatically. For $P=\lambda D^2$ at $t=sD^2$ the unintegrated retarded multiplier is
+\[\frac{1}{1+q^2/[k_{\rm TF}^2L(q/(2k_F))]+(2\pi sj/\lambda)^2}.
+\]
+It is not an integrated coefficient of a derived limiting operator. The earlier width estimate uses $C_t=1+P^2/(12t^2)\le13/12$ when $P\le t$; at $\lambda/s=2$ it is $4/3$, exceeding that bound by $1/4$. The fixed-ratio proof replaces that estimate with a ratio-dependent box, rather than extrapolating it, while the uniform proof covers every positive plasma sequence without that restriction. Finite-$D$ onset monotonicity and the fixed-$D$ large-$P$ limit remain open. The model varies $P$ independently of $D$ and $k_{\rm TF}$; determining which trajectories correspond to physical systems and what these model conclusions imply for them also remains open.
+
+\appendix
+\input{appendix-normal-R1}
+\input{appendix-spectrum-R1}
+\input{appendix-finite-R1}
+\input{appendix-quadratic-R2}
+\input{appendix-uniform-R2}
+\section{Rational witness vectors}
+Table~\ref{tab:vectors} lists $10^{16}V_i$ and $10^{16}W_i$. The two rational vectors are used exactly, not as decimal approximations.
+\begin{longtable}{rrr}
+\caption{Integer witness data.}\label{tab:vectors}\\
+$i$ & $10^{16}V_i$ & $10^{16}W_i$\\\hline
+\endfirsthead
+$i$ & $10^{16}V_i$ & $10^{16}W_i$\\\hline
+\endhead
+0&10000000000000000&10000000000000000\\
+1&2285728857171665&2285750049592560\\
+2&704046656339301&704056289079206\\
+3&275037609785087&275041795816157\\
+4&129191132002498&129193072574178\\
+5&69558044963763&69559005623526\\
+6&41394031748582&41394526282549\\
+7&26538006071870&26538260291204\\
+8&18006343588504&18006465352875\\
+9&12770520078198&12770564864077\\
+10&9383231696270&9383229868462\\
+11&7096140188181&7096109238739\\
+12&5496523264836&5496473698295\\
+13&4344248054581&4344186394184\\
+14&3493180654454&3493111059955\\
+15&2850931664053&2850856842259\\
+16&2357144098654&2357065836089\\
+17&1971250189775&1971169674811\\
+18&1665296021143&1665214044519\\
+19&1419591853842&1419508936601\\
+20&1219995677945&1219912154831\\
+21&1056171283447&1056087358258\\
+22&920444530279&920360313149\\
+23&807036263857&806951796658\\
+24&711537869109&711453142873\\
+25&630546407772&630461374669\\
+26&561406711312&561321292813\\
+27&502026402854&501940495187\\
+28&450741438503&450654916126\\
+29&406217157012&406129874581\\
+30&367374624426&367286417583\\
+31&333335223544&333245908722\\
+32&303378555992&303287929344\\
+33&276910163106&276817998607\\
+34&253436561928&253342608623\\
+35&232545782493&232449760813\\
+36&213892079025&213793676035\\
+37&197183834314&197082697661\\
+38&182173926151&182069656427\\
+39&168652006222&168544147276\\
+40&156438274968&156326301592\\
+41&145378434531&145261736640\\
+42&135339575420&135217437543\\
+43&126206807957&126078382296\\
+44&117880491585&117744762116\\
+45&110273947409&110129681258\\
+46&103311564488&103157244806\\
+47&96927230399&96760961723\\
+48&91063033364&90882404852\\
+49&85668198493&85470080607\\
+50&80698237154&80478469181\\
+51&76114310942&75867201443\\
+52&71882851086&71600340283\\
+53&67975558798&67645729189\\
+54&64370125792&63974349490\\
+55&61052640296&60559556589\\
+56&58024825166&57375809130\\
+57&55328868753&54395365430\\
+58&53163607450&51574178972\\
+59&52948629877&48725252731\\
+\end{longtable}
+
+\section*{Acknowledgments and disclosures}
+AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI agents carried out the independent reviews.
+
+This preprint has not been peer reviewed.
+
+\paragraph{Funding.} This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
+
+\paragraph{Competing interests.} The author is a co-founder and employee of SuperMatics Inc.
+
+\section*{Data and code availability}
+Preprint: \url{https://doi.org/10.5281/zenodo.24694259}. The rational replay code and its two model-generated witness vectors are available at \url{https://doi.org/10.5281/zenodo.24694267}. Floating-point calculations selected the witnesses; the replay checks the finite inequalities in exact rational arithmetic. The infinite-dimensional estimates and the onset limit are proved analytically in the text. No external data set or measurements were used.
+
+\bibliographystyle{plain}
+\bibliography{refs-R2}
+\end{document}
