@@ -2,6 +2,18 @@ cff-version: 1.2.0
 message: Please cite the preprint and this software supplement.
 type: software
 title: 'Exact rational replay for A spectral limit for a dynamically screened pairing onset'
+abstract: >-
+  This preprint proves a plasma-uniform large-D onset limit and a finite-parameter
+  all-plasma onset ceiling for a specified full-band continuum pairing model
+  with dynamic screening, fixed positive background dielectric constant, and
+  the free-initialized normal branch. Plasma energy P varies independently of
+  the model's Thomas-Fermi screening wave number, and the onset limit is uniform
+  over every finite P>0. The limiting spectral threshold has the exact-rational
+  enclosure 131117/2500000 < s_* < 131119/2500000. At fixed positive quadratic
+  plasma ratio, norm-resolvent convergence applies to the canonical frequency
+  compression, not to the full signed operator. The results concern the
+  stipulated model and do not validate physical screening, specify a physical
+  jellium trajectory, or assert a measured or predicted material transition.
 version: 1.0.0
 license: Apache-2.0
 authors:

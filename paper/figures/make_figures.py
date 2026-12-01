@@ -41,7 +41,7 @@ def save_pair(fig, stem):
 
 
 def proof_roadmap():
-    fig, ax = plt.subplots(figsize=(8.75, 3.6))
+    fig, ax = plt.subplots(figsize=(6.5, 2.6))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 5)
     ax.axis("off")
@@ -114,9 +114,9 @@ def threshold_bracket():
     pad = Fraction(1, 2500000)
 
     lo, hi = float(lower), float(upper)
-    fig, ax = plt.subplots(figsize=(8.75, 2.65))
+    fig, ax = plt.subplots(figsize=(6.5, 1.9))
     ax.set_xlim(float(lower - pad), float(upper + pad))
-    ax.set_ylim(-0.42, 0.54)
+    ax.set_ylim(-0.28, 0.32)
     ax.axvspan(lo, hi, color=PALE_BLUE, zorder=1)
     ax.hlines(0, lo, hi, color=BLUE, linewidth=6, zorder=3)
     ax.scatter([lo, hi], [0, 0], color=BLUE, s=35, zorder=4)

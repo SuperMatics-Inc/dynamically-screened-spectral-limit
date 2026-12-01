@@ -1,10 +1,14 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
 \usepackage{longtable}
 \usepackage{graphicx}
 \usepackage{caption}
+\usepackage{placeins}
+\captionsetup{justification=raggedright,singlelinecheck=false}
 \usepackage{microtype}
+\usepackage{placeins}
 \usepackage[hidelinks,pdfusetitle,pdfauthor={Davis Rens}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -19,48 +23,53 @@ SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5
 \begin{document}
 \maketitle
 \begin{abstract}
-This paper studies a specified full-band continuum pairing model with dynamic Coulomb screening and a normal branch obtained by iteration from one. The positive plasma energy is varied independently of the screening wave number. As the inverse Fermi-momentum parameter $D$ grows, the linear onset divided by $D^2$ converges uniformly over all finite positive plasma energies to a unique spectral threshold $s_*$, including unbounded or oscillatory $P/D^2$; an exact-rational certificate places it strictly between $131117/2500000$ and $131119/2500000$. At a fixed positive quadratic plasma ratio, norm-resolvent convergence is proved for the canonical frequency compression, not for the full signed operator. These results concern the stipulated model and do not establish a physical jellium trajectory, validation of physical screening, or a measured or predicted transition in a material.
+This paper studies a specified full-band continuum pairing model with dynamic Coulomb screening and a normal branch obtained by iteration from one. The positive plasma energy $P$ is varied independently of the screening wave number. As the inverse Fermi-momentum parameter $D$ grows, the linear onset divided by $D^2$ converges uniformly over all finite positive plasma energies to a unique spectral threshold $s_*$, including unbounded or oscillatory $P/D^2$; an exact-rational certificate places it strictly between $131117/2500000$ and $131119/2500000$. At a fixed positive quadratic plasma ratio, norm-resolvent convergence is proved for the canonical frequency compression, not for the full signed operator. These results concern the stipulated model and do not establish a physical jellium trajectory, validation of physical screening, or a measured or predicted transition in a material.
 \end{abstract}
 \noindent\textbf{Keywords:} linearized gap equation; dynamic screening; spectral asymptotics; rational certificate.\\
 \textbf{MSC 2020:} 47A10, 47A75, 81Q10.
 
 \section{Overview}
-This paper asks whether a specified full-band pairing model has a well-defined onset scale when its positive plasma energy can vary independently of the screening wave number. This mathematical question matters because dynamic screening changes both the normal branch and the signed pairing operator, so the onset limit must control them together.
+In this paper, $D\ge1$ is the inverse Fermi-momentum parameter, $P>0$ is the positive plasma energy, $k_{\rm TF}(D)$ is the model's Thomas--Fermi screening wave number, and $\epsilon_b>0$ is the fixed background dielectric constant. Write $t=k_BT$ for temperature in energy units, where $k_B$ is Boltzmann's constant, and $t_{\rm lin}=k_BT_{\rm lin}$ for the linear onset energy, where $T_{\rm lin}$ is the supremum temperature admitting a nonzero bounded-gap solution (zero if none exists). For $s>0$, let $X=\operatorname{diag}(2n+1)$ on $\ell^2(\N)$, with $n=0,1,\ldots$, and let $H$ be the bounded self-adjoint matrix whose entries are given in Eq.~\eqref{eq:matrix} below. Set $K_s=H-8\pi sX$ and $\mu(s)=\sup\sigma(K_s)$; Lemma~\ref{lem:crossing} gives the unique zero $s_*>0$.
 
-For the free-initialized normal branch in the stated model, the paper proves that $t_{\rm lin}/D^2$ tends to one constant uniformly over every finite $P>0$, including unbounded or oscillatory $P/D^2$. The constant is the unique zero of the top eigenvalue of $K_s=H-8\pi sX$ and is certified in the interval shown below. The appendices also prove a finite-$D$ ceiling valid for every finite plasma energy and a separate fixed-ratio result for a compressed operator.
+This paper asks whether this specified full-band pairing model has a well-defined onset scale when its positive plasma energy varies independently of the screening wave number. This mathematical question matters because dynamic screening changes both the normal branch and the signed pairing operator, so the onset limit must control them together.
 
-These are model statements, not evidence that the screening formula is physically validated or that a real material transitions at this scale. The family imposes no physical relation between $P$, density, and $k_{\rm TF}$; finite-$D$ onset monotonicity and the fixed-$D$ large-$P$ onset limit remain open.
+For the free-initialized normal branch in the stated model, $t_{\rm lin}/D^2$ tends to $s_*$ uniformly over every finite $P>0$, including unbounded or oscillatory $P/D^2$. The uniform onset theorem supplies positive constants $B_{\rm unif}$ and $D_{\rm unif}$, independent of $P$, for its bounded-gap exclusion when $D\ge D_{\rm unif}$ and $t\ge B_{\rm unif}D^2$. The all-plasma estimate is $t_{\rm lin}(D,P)\le\max\{P,C_{\rm fix}D^2\}$, where $C_{\rm fix}$ is the explicit constant defined in Theorem~\ref{thm:ceiling}; there is also a separate fixed-ratio result for a compressed operator. For that result, $\lambda=P/D^2>0$ is held fixed.
+
+These are model statements, not evidence that the screening formula is physically validated or that a real material transitions at this scale. The family imposes no physical relation between $P$, density, and $k_{\rm TF}(D)$; finite-$D$ onset monotonicity and the fixed-$D$ large-$P$ onset limit remain open.
+
+The exact-rational bracket endpoints are $L=131117/2500000$ and $U=131119/2500000$. In the certificate, $N=60$ is the witness-vector length, $M=120$ is the row cutoff, and $d=10^{-11}$ is the strict row margin. Table~\ref{tab:results} collects the theorem conditions and conclusions; Figure~\ref{fig:proof-roadmap} sketches the proof structure, and Figure~\ref{fig:threshold-bracket} shows the certified threshold interval.
 
 \begin{table}[!htbp]
-\centering\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{.22\linewidth}p{.37\linewidth}p{.32\linewidth}}
-\textbf{Result} & \textbf{Conditions} & \textbf{Status and location}\\\hline
-Uniform onset & All finite $P>0$; $P$ is independent of $k_{\rm TF}(D)$. & proved; Theorem~\ref{thm:uniform}, proof in Appendix~\ref{sec:uniform-proof}.\\
-Threshold bracket & Limiting operator $K_s$ in \eqref{eq:matrix}; exact-rational certificate. & certified; Theorem~\ref{thm:certificate}, proof in Appendix~\ref{sec:rational-proof}.\\
-All-plasma ceiling & Every $D\ge1$ and finite $P>0$ at fixed $\epsilon_b>0$. & proved; Theorem~\ref{thm:ceiling}, Appendix~\ref{sec:finite-schur}.\\
-Fixed-ratio compression & $P=\lambda D^2$ with fixed $\lambda>0$; canonical frequency compression only. & proved; Theorem~\ref{thm:quadratic}, Appendix~\ref{app:quadratic}.\\
+\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}}
+\textbf{Result} & \textbf{Conditions and conclusion} & \textbf{Status and location}\\\hline
+Uniform onset & Fixed $\epsilon_b>0$; free-initialized normal branch; every finite $P>0$, independent of $k_{\rm TF}(D)$. For $D\ge D_{\rm unif}$ there is no nonzero bounded-gap solution at $t\ge B_{\rm unif}D^2$, with positive constants independent of $P$. & proved; $t_{\rm lin}/D^2\to s_*$ uniformly over finite $P>0$; Theorem~\ref{thm:uniform}, proof in Appendix~\ref{sec:uniform-proof}.\\
+Threshold bracket & Limiting operator $K_s$ in Eq.~\eqref{eq:matrix}; $s_*$ is the unique zero of $\mu(s)$; $131117/2500000<s_*<131119/2500000$ (width $1/1250000$). & certified; Theorem~\ref{thm:certificate}, proof in Appendix~\ref{sec:rational-proof}.\\
+All-plasma ceiling & Fixed $\epsilon_b>0$; every $D\ge1$ and finite $P>0$; $t_{\rm lin}(D,P)\le\max\{P,C_{\rm fix}D^2\}$, with explicit $C_{\rm fix}$. & proved; Theorem~\ref{thm:ceiling}, Appendix~\ref{sec:finite-schur}.\\
+Fixed-ratio compression & Fixed $\epsilon_b>0$ and $P=\lambda D^2$ for fixed $\lambda>0$; canonical frequency compression only, not the full signed operator. & proved; Theorem~\ref{thm:quadratic}, Appendix~\ref{app:quadratic}.\\
+Bounded plasma & Fixed $\epsilon_b>0$; $0<P(D)\le\overline P<\infty$, with the same finite bound $\overline P$ across the sequence. & proved; Theorem~\ref{thm:bounded}, Appendix~\ref{sec:uniform-proof}.\\
+Growing plasma & Fixed $\epsilon_b>0$; $c\in[0,1/25)$ and $0<P(D)\le cD^2$ eventually. Convergence is uniform for common $c$ and eventual-start index, and for a common envelope $P(D)\le e(D)D^2$ with $e(D)\to0$. & proved; Theorem~\ref{thm:growth}, Appendix~\ref{sec:uniform-proof}.\\
 Finite-$D$ monotonicity and fixed-$D$ large-$P$ limit & Not established by this analysis. & open; Section~\ref{sec:limitations}.\\
 \end{tabular}
 \caption{Results at a glance. Status words match the statements in the paper.}
 \label{tab:results}
 \end{table}
 
-\begin{figure}[!htbp]
+\noindent\begin{minipage}{\textwidth}
 \centering
-\begin{minipage}[t]{.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figures/spectral-flow.pdf}
-\captionof{figure}{Proof roadmap for the mathematical family. Arrows show the analysis, not a physical pathway; $P$ is varied independently of $k_{\rm TF}(D)$. The result does not specify a physical jellium trajectory or a material transition. Source: \texttt{paper/main-R3.tex}, Sections~\ref{sec:model} and~\ref{sec:uniform-proof}; generated by \texttt{paper/figures/make\_figures.py}.}
-\label{fig:proof-roadmap}
-\end{minipage}\hfill
-\begin{minipage}[t]{.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figures/spectral-limit-bracket.pdf}
-\captionof{figure}{Certified interval for the unique zero $s_*$ of $\mu(s)=\sup\sigma(K_s)$, with $K_s$ defined by \eqref{eq:matrix}. The plotted $s$ endpoints are $L=131117/2500000$ and $U=131119/2500000$; the exact-rational checks use $N=60$, $M=120$, and $d=10^{-11}$ in the finite sections. It plots the certified bound, not a measurement or an eigenvalue sample. Source: \texttt{paper/main-R3.tex}, Theorem~\ref{thm:certificate}, and \texttt{paper/appendix-finite-R1.tex}, Section~\ref{sec:rational-proof}; generated by \texttt{paper/figures/make\_figures.py}.}
-\label{fig:threshold-bracket}
-\end{minipage}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/spectral-flow.pdf}\par
+\captionof{figure}{Proof roadmap for the mathematical family. Arrows show the analysis, not a physical pathway; $P$ is varied independently of $k_{\rm TF}(D)$. The result does not specify a physical jellium trajectory or a material transition. Source: \texttt{paper/main-R3.tex}, Section~\ref{sec:model}, and \texttt{paper/appendix-uniform-R2.tex}, Section~\ref{sec:uniform-proof}; generated by \texttt{paper/figures/make\_figures.py}.}
+\label{fig:proof-roadmap}\par
+\vspace{0.35em}
+\includegraphics[width=\textwidth]{figures/spectral-limit-bracket.pdf}\par
+\captionof{figure}{Certified interval for the unique zero $s_*$ of $\mu(s)=\sup\sigma(K_s)$, with $K_s$ defined by Eq.~\eqref{eq:matrix}. The plotted $s$ endpoints are $L=131117/2500000$ and $U=131119/2500000$; the exact-rational checks use witness length $N=60$, row cutoff $M=120$, and strict row margin $d=10^{-11}$. This plots the certified bound, not a measurement or an eigenvalue sample. Source: \texttt{paper/main-R3.tex}, Theorem~\ref{thm:certificate}, and \texttt{paper/appendix-finite-R1.tex}, Section~\ref{sec:rational-proof}; generated by \texttt{paper/figures/make\_figures.py}.}
+\label{fig:threshold-bracket}\par
+\end{minipage}\par
 
+
+\noindent\textbf{Organization.} Section 2 places the question in the prior literature; Section 3 specifies the continuum model; Section 4 states the limiting spectral problem and results; Section 5 summarizes the proof mechanism; and Section 6 gives the limitations and open regimes. Appendices A and B develop the normal branch and the signed spectral limit; Appendix C proves the finite-$D$ onset bound; Appendix D gives the exact-rational enclosure; Appendix E proves the fixed-ratio result; Appendix F proves the plasma-uniform onset limit; and Appendix G lists the rational witness vectors.
+
+\FloatBarrier
 \section{Introduction}
 Linearized imaginary-axis Eliashberg equations determine the superconducting transition through a kernel eigenvalue condition; see Carbotte \cite{Carbotte1990}, especially Sections II.A and II.F. In an antiadiabatic regime with strong dynamic Coulomb screening, a continuum treatment keeps both frequency folds and the energy dependence of the normal width. A useful mathematical question is whether the onset scales as $D^2$ and, if so, whether the prefactor has an explicit spectral characterization independent of the allowed plasma sequence.
 
@@ -69,6 +78,7 @@ Rietschel and Sham \cite{Rietschel1983} numerically solved a linearized momentum
 For static BCS models, a spectral-threshold characterization of the critical temperature is also prior art: Hainzl et al. \cite{Hainzl2008} characterize it through a negative eigenvalue of a linear operator. Frank et al. \cite{Frank2007} prove a weak-coupling critical-temperature asymptotic in terms of a Fermi-sphere operator, and Hainzl and Seiringer \cite{HainzlSeiringer2008} refine the weak-coupling asymptotic using spectral analysis of the linearized BCS equation. In contrast to these cited works, our contribution is a rigorous large-$D$ limit for the dynamically screened model specified below, its explicit limiting operator $K_s$, and a certified bracket for its spectral threshold. This comparison concerns the cited works and is not a claim of global priority.
 
 The analysis retains the exact normal-width dependence and both screened pairing folds within the stipulated model; it does not establish that the screening is physically validated. The uniform large-$D$ limit holds with $P$ varied independently of the screening wave number and is not an assertion about a physical jellium trajectory. The appendices provide the normal-branch, full-operator and finite-$D$ estimates, and give a reproducible exact-rational certificate for the limiting constant.
+\FloatBarrier
 
 \section{Model}\label{sec:model}
 Take $D\ge1$, $\epsilon_b>0$, and the family $H=m=\lambda_{\rm ph}=\Omega=1$, $k_F=\sqrt2/D$, $E=D^{-2}$, and $\rho_D(y)=D\sqrt{y+E}$ for $y\ge-E$. Thus $D\to\infty$ means $k_F\to0$ in these model units. Write $t=k_B T>0$, $x_n=2n+1$, $\omega_n=\pi t x_n$, and
@@ -129,6 +139,8 @@ Let $H_n=\sum_{j=1}^n j^{-2}$, $H_0=0$, and $X=\operatorname{diag}(x_n)$ on $\el
 Here $H$ is a bounded self-adjoint matrix, so $K_s$ is self-adjoint on $\mathcal D(X)$ and has compact resolvent.
 
 The spectral threshold of $K_s$ below is an explicit limiting threshold in this dynamic model; the characterization of a critical temperature through spectral conditions for static BCS models is already established in the works cited in the introduction.
+By Lemma~\ref{lem:crossing}, the top spectral value $\mu(s)=\sup\sigma(K_s)$ has the unique zero $s_*>0$.
+
 
 \begin{theorem}[Computer-assisted rational enclosure]\label{thm:certificate}
 For the operator \eqref{eq:matrix}, independently of its identification with a pairing onset,
