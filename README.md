@@ -23,7 +23,7 @@ This paper analyzes a specified full-band continuum pairing model with dynamic C
 | Finite-$D$ monotonicity and fixed-$D$ large-$P$ limit | Not established by this analysis. | open |
 
 
-- Preprint: [PDF](paper/dynamically-screened-spectral-limit.pdf) (52 pages; SHA-256 `f18b915b0b72d40a36c7fedbcbd2ee96cc9362ddea3801a71e4218b7bd0869c6`) · [DOI 10.5281/zenodo.24694259](https://doi.org/10.5281/zenodo.24694259)
+- Preprint: [PDF](paper/dynamically-screened-spectral-limit.pdf) (52 pages; SHA-256 `8df5e437d2fd2a8e24e5da218fe153d08b051c84114f13568f86cd7920685917`) · [DOI 10.5281/zenodo.24694259](https://doi.org/10.5281/zenodo.24694259)
 - Replay supplement: [DOI 10.5281/zenodo.24694267](https://doi.org/10.5281/zenodo.24694267)
 - Research record: <https://supermatics.io/research/dynamically-screened-spectral-limit>
 

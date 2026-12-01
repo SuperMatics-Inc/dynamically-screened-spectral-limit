@@ -41,7 +41,7 @@ def save_pair(fig, stem):
 
 
 def proof_roadmap():
-    fig, ax = plt.subplots(figsize=(6.5, 2.6))
+    fig, ax = plt.subplots(figsize=(8.6, 3.0))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 5)
     ax.axis("off")
@@ -114,7 +114,7 @@ def threshold_bracket():
     pad = Fraction(1, 2500000)
 
     lo, hi = float(lower), float(upper)
-    fig, ax = plt.subplots(figsize=(6.5, 1.9))
+    fig, ax = plt.subplots(figsize=(8.2, 2.2))
     ax.set_xlim(float(lower - pad), float(upper + pad))
     ax.set_ylim(-0.28, 0.32)
     ax.axvspan(lo, hi, color=PALE_BLUE, zorder=1)
@@ -141,13 +141,10 @@ def threshold_bracket():
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_color("#75848B")
     ax.tick_params(axis="x", colors=INK, length=4)
-    ax.text(
-        0.02,
-        0.94,
+    ax.set_title(
         "Exact-rational enclosure",
-        transform=ax.transAxes,
-        ha="left",
-        va="top",
+        loc="left",
+        pad=8,
         fontsize=10,
         fontweight="bold",
         color=INK,

@@ -13,9 +13,9 @@ The README now begins with a plain-language summary, a key-figure PNG, and a sho
 
 ## Build and page review
 
-Built `paper/main-R3.tex` with local Tectonic using `SOURCE_DATE_EPOCH=1796087916`; exit 0. The final TeX log contains no undefined references, overfull boxes, or badness-10000 underfull boxes. Final PDF: `paper/dynamically-screened-spectral-limit.pdf`; 48 pages before and 52 after; SHA-256 `f18b915b0b72d40a36c7fedbcbd2ee96cc9362ddea3801a71e4218b7bd0869c6`.
+Built `paper/main-R3.tex` with local Tectonic using `SOURCE_DATE_EPOCH=1796087916`; exit 0. The final TeX log contains no undefined references, overfull boxes, or badness-10000 underfull boxes. Final PDF: `paper/dynamically-screened-spectral-limit.pdf`; 48 pages before and 52 after; SHA-256 `8df5e437d2fd2a8e24e5da218fe153d08b051c84114f13568f86cd7920685917`.
 
-Rendered all 52 pages at 2x with PyMuPDF and visually inspected each page. The results table and both stacked figures are readable, with no clipping, overlaps, or float-only pages.
+Rendered all 52 pages at 2x with PyMuPDF and visually inspected each page. On page 3, the roadmap labels clear the box borders and arrowheads, and the exact-rational enclosure label sits above the shaded interval; both figures are readable with no clipping, overlaps, or float-only pages.
 
 ## Verbatim theorem check
 
