@@ -2,6 +2,25 @@
 
 [Davis Rens](https://github.com/davrens101) · SuperMatics Inc. · [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197) · Version 1.0.0
 
+## Plain-language summary
+
+This paper analyzes a specified mathematical model of pairing with dynamic Coulomb screening. It proves that the model's linear onset approaches one certified scale as the parameter $D$ grows, uniformly over every finite positive plasma energy, even when that energy grows or oscillates with $D$. The result includes an exact-rational interval for the limiting scale and a finite-parameter onset ceiling. The model varies plasma energy independently of the screening wave number, so the result is not a physical jellium trajectory and does not predict a measured material transition.
+
+### Key figure
+
+![Exact-rational interval enclosing the model's limiting spectral scale](paper/figures/spectral-limit-bracket.png)
+
+### Results at a glance
+
+| Result | Scope | Status |
+|---|---|---|
+| Uniform onset | Every finite $P>0$; $P$ varies independently of $k_{\rm TF}(D)$ | proved |
+| Limiting spectral threshold | Exact-rational enclosure of $s_*$ | certified |
+| All-plasma onset ceiling | Every $D\ge1$ and finite $P>0$ | proved |
+| Fixed-ratio compression | Canonical frequency compression at fixed $P=\lambda D^2$ | proved |
+| Finite-$D$ monotonicity and fixed-$D$ large-$P$ limit | Not established | open |
+
+
 - Preprint: [PDF](paper/dynamically-screened-spectral-limit.pdf) · [DOI 10.5281/zenodo.24694259](https://doi.org/10.5281/zenodo.24694259)
 - Replay supplement: [DOI 10.5281/zenodo.24694267](https://doi.org/10.5281/zenodo.24694267)
 - Research record: <https://supermatics.io/research/dynamically-screened-spectral-limit>

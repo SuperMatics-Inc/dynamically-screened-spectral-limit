@@ -558,6 +558,15 @@ a top spectral limit, not norm convergence or a resolvent assertion
 about the full operator.
 \end{proof}
 
+\begin{lemma}[Crossing]\label{lem:crossing}
+The top eigenvalue $\mu(s)=\sup\sigma(K_s)$ is continuous and strictly decreasing, and for $s_2>s_1>0$,
+\[\mu(s_2)\le\mu(s_1)-8\pi(s_2-s_1).\]
+It has exactly one zero $s_*>0$. In particular $1/25<s_*<3/5$.
+\end{lemma}
+\begin{proof}
+The form inequality follows from $X\ge I$. Compact resolvent gives an attained top eigenvalue. The finite-section eigenvalues converge locally uniformly by the confining diagonal and bounded off-diagonal part, so $\mu$ is continuous. The trial vector $(1,1/2,0,\ldots)$ has Rayleigh quotient $64/45-(56\pi/5)s$, while the row-sum bound gives $\mu(s)\le13-8\pi s$. These expressions are respectively positive at $1/25$ and negative at $3/5$, using $333/106<\pi<22/7$. Continuity and the strict slope give existence and uniqueness.
+\end{proof}
+
 For clarity, the $K_s$ tail bound alone shows that the tops of its
 finite sections converge locally uniformly in $s$: for any fixed
 $[a,b]$, the finite top is at least $1-8\pi b$ and the cross norm
